@@ -1,12 +1,12 @@
 """Cuarto en 3D con los 9 paneles. Uso:
-blender -b --factory-startup -P render.py -- geo.json carpeta_salida vista[,vista] ancho muestras [madera]
-Vistas: escritorio, fondo, techo. Con "madera" el marco queda a la vista; sin ella, la tela lo forra."""
+blender -b --factory-startup -P render.py -- geo.json carpeta_salida vista[,vista] ancho muestras [forrado]
+Vistas: escritorio, fondo, guitarra, techo. El marco queda a la vista; con "forrado", la tela lo cubre."""
 import bpy, bmesh, json, math, sys, random
 from mathutils import Vector, Matrix
 
 A = sys.argv[sys.argv.index('--') + 1:]
 G = json.load(open(A[0], encoding='utf8')); SAL = A[1]; VISTAS = A[2].split(',')
-ANCHO, MUESTRAS = int(A[3]), int(A[4]); MADERA = 'madera' in A[5:]
+ANCHO, MUESTRAS = int(A[3]), int(A[4]); MADERA = 'forrado' not in A[5:]
 H = G['ALTURA']; SALA = [Vector(p) for p in G['SALA']]
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
@@ -133,13 +133,13 @@ en('3.44', 'hoja', p76['de'] + .045, p76['a'] - .045, 0, .008, 0, p76['alto'] - 
 for a, b, z0, z1 in ((p76['de'], p76['de'] + .045, 0, p76['alto']), (p76['a'] - .045, p76['a'], 0, p76['alto']), (p76['de'] + .045, p76['a'] - .045, p76['alto'] - .045, p76['alto'])): en('3.44', 'jamba', a, b, 0, .02, z0, z1, pino)
 xm = p76['de'] + .11; grupo['3.44'] += [cilindro('manija', (xm, 0, 1), (xm, .05, 1), .011, metal, matriz=M44), cilindro('manija', (xm - .008, .05, 1), (xm + .11, .05, 1), .008, metal, matriz=M44)]
 # ventana
-v = W['1.48'][0]['cosas'][0]; LV = W['1.48'][2]; zv = v['alto']
-for a, b, z0, z1 in ((-.01, v['de'], 0, H), (v['a'], LV + .01, 0, H), (v['de'], v['a'], zv, H)): en('1.48', 'muro', a, b, -g, 0, z0, z1, pared, bisel=0)
-mv = (v['de'] + v['a']) / 2; en('1.48', 'umbral', 0, LV, -g, .003, -.05, .004, negro, bisel=0)
-for a, b, z0, z1 in ((v['de'], v['de'] + .04, 0, zv), (v['a'] - .04, v['a'], 0, zv), (mv - .025, mv + .025, 0, zv), (v['de'], v['a'], 0, .05), (v['de'], v['a'], zv - .04, zv)): en('1.48', 'perfil', a, b, -.06, -.02, z0, z1, negro)
-en('1.48', 'vidrio', v['de'] + .03, v['a'] - .03, -.043, -.037, .03, zv - .03, vidrio, bisel=0)
+v = W['1.48'][0]['cosas'][0]; LV = W['1.48'][2]; zv = v['alto']; zb = v['base']  # muro de concreto hasta zb
+for a, b, z0, z1 in ((-.01, v['de'], 0, H), (v['a'], LV + .01, 0, H), (v['de'], v['a'], zv, H), (v['de'], v['a'], 0, zb)): en('1.48', 'muro', a, b, -g, 0, z0, z1, pared, bisel=0)
+mv = (v['de'] + v['a']) / 2; en('1.48', 'alféizar', v['de'], v['a'], -g, .015, zb - .02, zb, blancoP)
+for a, b, z0, z1 in ((v['de'], v['de'] + .04, zb, zv), (v['a'] - .04, v['a'], zb, zv), (mv - .025, mv + .025, zb, zv), (v['de'], v['a'], zb, zb + .04), (v['de'], v['a'], zv - .04, zv)): en('1.48', 'perfil', a, b, -.06, -.02, z0, z1, negro)
+en('1.48', 'vidrio', v['de'] + .03, v['a'] - .03, -.043, -.037, zb + .03, zv - .03, vidrio, bisel=0)
 # zócalos
-for k, a, b in (('3.44', 0, p76['de']), ('3.36', 0, W['3.36'][2]), ('2.11', 0, 2.11), ('3.12', 0, p87['de'])): en(k, 'zócalo', a, b, 0, .025 if k == '2.11' else .013, 0, .08, zocalo)
+for k, a, b in (('3.44', 0, p76['de']), ('3.36', 0, W['3.36'][2]), ('2.11', 0, 2.11), ('3.12', 0, p87['de']), ('1.48', 0, LV)): en(k, 'zócalo', a, b, 0, .025 if k == '2.11' else .013, 0, .08, zocalo)
 
 # ---------- paneles ----------
 def panel(nombre, marco, lana, z0, z1, matriz=None):
@@ -220,8 +220,8 @@ def luz(tipo, pos, w, color, **k):
     for a, b in k.items(): setattr(l, a, b)
     o = bpy.data.objects.new('luz', l); sc.collection.objects.link(o); o.location = pos; o.visible_camera = False; o.visible_glossy = False; return o
 # luz de día por la ventana y relleno suave en el centro del cuarto
-Mv = W['1.48'][1]; c = Mv @ Vector((mv, -.35, 1.25)); o = luz('AREA', c, 70, (.88, .94, 1), shape='RECTANGLE', size=1.4, size_y=2.1); o.rotation_euler = (Mv.to_3x3() @ Vector((0, 1, -.1))).to_track_quat('-Z', 'Y').to_euler()
-luz('POINT', (1.55, 1.45, 1.50), 42, (1, .93, .84), shadow_soft_size=.35)
+Mv = W['1.48'][1]; c = Mv @ Vector((mv, -.35, (zb + zv) / 2)); o = luz('AREA', c, 48, (.88, .94, 1), shape='RECTANGLE', size=1.4, size_y=zv - zb); o.rotation_euler = (Mv.to_3x3() @ Vector((0, 1, -.1))).to_track_quat('-Z', 'Y').to_euler()
+luz('POINT', (1.55, 1.45, 1.50), 48, (1, .93, .84), shadow_soft_size=.35)
 
 # ---------- cámaras ----------
 CAM = {  # posición, punto al que mira, lente en mm, pared que no tapa la vista
@@ -239,7 +239,7 @@ for tipo in ('OPTIX', 'CUDA'):
             cy.device = 'GPU'; print('Render con', tipo, ds[0].name); break
     except Exception as e: print(tipo, e)
 r.resolution_x = ANCHO; r.resolution_y = int(ANCHO * .625); r.image_settings.file_format = 'JPEG'; r.image_settings.quality = 93
-sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast'; sc.view_settings.exposure = .55
+sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast'; sc.view_settings.exposure = .85
 muebles = [o for o in sc.objects if o.name.split('.')[0] in ('tablero', 'faldón', 'pantalla', 'imagen', 'pie', 'base', 'teclado', 'mouse', 'parlante', 'soporte', 'woofer', 'aro', 'tweeter', 'pc', 'pc frente', 'mueble', 'mueble arriba', 'costado', 'cajón')]
 for vista in VISTAS:
     pos, mira, lente, oculta = CAM[vista]; cd = bpy.data.cameras.new(vista); cd.lens = lente; cd.clip_start = .02; co = bpy.data.objects.new(vista, cd); sc.collection.objects.link(co)
@@ -247,4 +247,4 @@ for vista in VISTAS:
     for k, os_ in grupo.items():
         for o in os_: o.visible_camera = k != oculta
     for o in muebles: o.visible_camera = vista != 'fondo'
-    r.filepath = f"{SAL}/{vista}{'_madera' if MADERA else ''}.jpg"; bpy.ops.render.render(write_still=True)
+    r.filepath = f"{SAL}/{vista}{'' if MADERA else '_forrado'}.jpg"; bpy.ops.render.render(write_still=True)
