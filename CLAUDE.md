@@ -10,7 +10,7 @@ Diseño de los paneles acústicos para el techo de un estudio-oficina.
 
 ## Datos fijos
 
-- Rollos de lana de vidrio de 10 × 0.60 m y 5 cm de grosor. Cada panel lleva doble plancha (10 cm).
+- Rollos de lana de vidrio de 10 × 0.60 m y 5 cm de grosor. Cada panel lleva siempre doble plancha (10 cm); no ofrecer la opción de una sola.
 - Hay 2 rollos comprados y se pueden comprar más.
 - Los marcos son de madera de 2 cm de grosor y van por fuera de la lana.
 - El techo es plano, sin lámparas ni vigas.
@@ -25,7 +25,7 @@ Diseño de los paneles acústicos para el techo de un estudio-oficina.
 - Para ahorrar cortes, un lado de la lana debe ser múltiplo de 60 cm.
 - El plano muestra medidas exteriores y el espacio libre entre marcos (`espacios()`).
 - Las piezas se pueden girar 180° en el rollo, pero no voltear.
-- El gráfico no es interactivo: no se arrastran paneles ni esquinas (decisión del usuario).
+- El gráfico no es interactivo: no se arrastran paneles ni esquinas (decisión del usuario). Solo cambia la vista: desde arriba o desde abajo, y giros de 90°.
 
 ## Forma de trabajo
 
