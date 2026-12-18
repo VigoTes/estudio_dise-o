@@ -24,17 +24,13 @@ th{font-weight:600;font-size:14px;color:var(--suave)}th:first-child,td:first-chi
 .cols{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start}
 @media(max-width:900px){.cols{grid-template-columns:1fr}}
 svg{display:block;width:100%;height:auto;user-select:none}
-#plano{touch-action:pan-y;max-height:74vh}
-#plano .panel{cursor:move;touch-action:none}#plano .vert{cursor:grab;touch-action:none}
 .ctl{display:grid;gap:14px}.ctl fieldset{border:0;padding:0;margin:0}.ctl legend{font-weight:600;padding:0;margin-bottom:4px}
 .ctl label{display:flex;gap:8px;align-items:center;padding:3px 0}input{accent-color:var(--acento);width:17px;height:17px;margin:0}
-button.b{font:inherit;padding:8px 14px;border:1px solid var(--acento);color:var(--acento);background:#fff;border-radius:6px;cursor:pointer}
-button.b:hover{background:#e2efed}button.b:disabled{border-color:var(--linea);color:var(--suave);cursor:default;background:#fff}
 #avisos{margin:0;padding:0;list-style:none;color:var(--aviso);font-size:15px}
 dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-variant-numeric:tabular-nums}dd{margin:0;font-weight:600;text-align:right}
 .rollo{margin-top:18px}.rollo h3{font-size:16px;margin:0 0 4px}.rollo .tabla svg{min-width:820px}
 details{margin-top:6px}summary{cursor:pointer;color:var(--acento)}details table{width:auto;margin-top:6px}details td,details th{padding:4px 14px}
-@media print{body{background:#fff}section{break-inside:avoid;border:0;padding:8px 0}.ctl fieldset,button.b{display:none}}
+@media print{body{background:#fff}section{break-inside:avoid;border:0;padding:8px 0}.ctl fieldset{display:none}}
 </style>
 </head>
 <body>
@@ -44,12 +40,12 @@ details{margin-top:6px}summary{cursor:pointer;color:var(--acento)}details table{
 
 <section>
   <h2>Comparación</h2>
-  <div class="tabla"><table id="comp"><thead><tr><th>Distribución</th><th>Panel</th><th>Techo cubierto</th><th>Planchas</th><th>Cortes</th><th>En ángulo</th><th>Metros de corte</th><th>Rollos</th><th>Lana sobrante</th><th>Madera</th></tr></thead><tbody></tbody></table></div>
+  <div class="tabla"><table id="comp"><thead><tr><th>Distribución</th><th>Panel con marco</th><th>Techo cubierto</th><th>Planchas</th><th>Cortes</th><th>En ángulo</th><th>Metros de corte</th><th>Rollos</th><th>Lana sobrante</th><th>Madera</th></tr></thead><tbody></tbody></table></div>
 </section>
 
 <section>
   <h2 id="titulo"></h2>
-  <p class="suave">Arrastra una esquina para cambiar la forma, o el panel entero para moverlo. Se ajusta de 1 en 1 cm y tus cambios quedan guardados en este navegador.</p>
+  <p class="suave">Las medidas negras son exteriores, en metros, con la madera incluida. En rojo, el espacio libre entre un marco y otro. La madera está dibujada a escala, con sus 2 cm de grosor.</p>
   <div class="cols">
     <svg id="plano" role="img" aria-label="Plano del techo a escala"></svg>
     <div class="ctl">
@@ -62,7 +58,6 @@ details{margin-top:6px}summary{cursor:pointer;color:var(--acento)}details table{
       <fieldset><label><input type="checkbox" id="juntas" checked> Mostrar las planchas de cada panel</label></fieldset>
       <dl id="datos"></dl>
       <ul id="avisos" aria-live="polite"></ul>
-      <div><button class="b" id="reset">Volver a las medidas iniciales</button></div>
     </div>
   </div>
 </section>
@@ -75,13 +70,13 @@ details{margin-top:6px}summary{cursor:pointer;color:var(--acento)}details table{
 
 <section>
   <h2>Madera para los marcos</h2>
-  <p class="suave">Largo exterior de cada lado, con madera de 2 cm de grosor y esquinas a inglete. Son metros netos: no incluyen desperdicio ni travesaños de refuerzo.</p>
-  <div class="tabla"><table id="madera"><thead><tr><th>Panel</th><th>Lados</th><th>Madera</th></tr></thead><tbody></tbody></table></div>
+  <p class="suave">Madera de 2 cm de grosor con esquinas a inglete. Corta cada lado a su largo exterior. Son metros netos: no incluyen desperdicio ni travesaños de refuerzo.</p>
+  <div class="tabla"><table id="madera"><thead><tr><th>Panel</th><th>Lana, lado por lado</th><th>Madera, largo exterior</th><th>Total de madera</th></tr></thead><tbody></tbody></table></div>
 </section>
 
 <section>
   <h2>Antes de comprar o cortar</h2>
-  <p>Las medidas son de la <strong>lana</strong>. El marco va por fuera: el plano lo dibuja con 2 cm por lado. Si el marco es más grueso, revisa que siga habiendo separación entre paneles.</p>
+  <p>En la propuesta original tomé tus medidas como el tamaño exterior de cada panel, así que la lana mide 4 cm menos por lado en los rectángulos. En las demás versiones la lana conserva anchos de 60 cm y el marco se suma por fuera.</p>
   <p>La forma de la sala sale de tus cinco medidas, suponiendo que la pared de 3.44 m está a escuadra con las de 3.12 y 2.11 m. En la versión original, la separación entre paneles y paredes está estimada a partir de la imagen. Mide las dos diagonales del techo antes de fabricar los paneles.</p>
   <p>El cálculo no deja holgura por corte. Corta primero una pieza de prueba y comprueba cómo entra en el marco.</p>
 </section>
@@ -91,22 +86,29 @@ details{margin-top:6px}summary{cursor:pointer;color:var(--acento)}details table{
 /* ===== Motor: geometría, planchas de lana y acomodo en rollos. Unidades: metros ===== */
 const ANCHO = 0.6, LARGO = 10, NM = 120;
 const SALA = [[0,0],[3.12,0],[4.30,0.892],[2.11,3.44],[0,3.44]];
+const MARCO = 0.02; // grosor de la madera
+/* Desplaza el contorno d metros hacia afuera (o hacia adentro si d < 0), con esquinas a inglete */
+function contorno(p,d){
+  const n=p.length;let s=0;p.forEach((a,i)=>{const b=p[(i+1)%n];s+=a[0]*b[1]-b[0]*a[1]});s=Math.sign(s);
+  const N=p.map((a,i)=>{const b=p[(i+1)%n],l=Math.hypot(b[0]-a[0],b[1]-a[1]);return [s*(b[1]-a[1])/l,-s*(b[0]-a[0])/l]});
+  return p.map((a,i)=>{const u=N[(i+n-1)%n],v=N[i],k=d/(1+u[0]*v[0]+u[1]*v[1]);return [a[0]+(u[0]+v[0])*k,a[1]+(u[1]+v[1])*k]})}
+/* "paneles" guarda el contorno de la lana; el marco va por fuera */
 const rect = (x,y,w,h) => [[x,y],[x+w,y],[x+w,y+h],[x,y+h]];
 const VERSIONES = [
-  { id:'original', nombre:'Propuesta 1 original', nota:'Tus medidas, tal como están en la imagen.', paneles:[
+  { id:'original', nombre:'Propuesta 1 original', nota:'Tus medidas como tamaño exterior, con el marco incluido.', paneles:[
     rect(0.26,0.28,1.48,1.39), rect(0.26,1.77,1.48,1.39),
     [[1.885,0.28],[2.975,0.28],[3.82,0.919],[2.718,2.200],[1.885,1.65]],
-    [[1.885,1.80],[2.620,2.314],[1.885,3.17]] ]},
-  { id:'a120', nombre:'Ajustada, 4 paneles', nota:'Mismo estilo. Los rectángulos bajan a 1.20 m de ancho y los diagonales crecen.', paneles:[
-    rect(0.28,0.28,1.20,1.39), rect(0.28,1.77,1.20,1.39),
-    [[1.60,0.28],[2.975,0.28],[3.82,0.919],[3.338,1.48],[1.60,1.48]],
-    [[1.60,1.60],[3.234,1.60],[1.893,3.16],[1.60,3.16]] ]},
-  { id:'a180', nombre:'Ajustada, 3 paneles', nota:'Los rectángulos suben a 1.80 m de ancho y queda un solo panel diagonal.', paneles:[
-    rect(0.26,0.28,1.80,1.39), rect(0.26,1.77,1.80,1.39),
-    [[2.18,0.28],[2.975,0.28],[3.82,0.919],[2.18,2.826]] ]},
-  { id:'rect', nombre:'Solo rectángulos', nota:'Todo en anchos de 60 cm: ningún corte en ángulo.', paneles:[
-    rect(0.26,0.28,1.80,1.39), rect(0.26,1.77,1.80,1.39),
-    rect(2.18,0.28,0.60,1.39), rect(2.18,1.77,0.60,0.50), rect(2.90,0.58,0.60,0.90) ]},
+    [[1.885,1.80],[2.620,2.314],[1.885,3.17]] ].map(p=>contorno(p,-MARCO))},
+  { id:'a120', nombre:'Ajustada, 4 paneles', nota:'Mismo estilo. Lana de 1.20 m de ancho en los rectángulos y diagonales más grandes.', paneles:[
+    rect(0.28,0.27,1.20,1.39), rect(0.28,1.78,1.20,1.39),
+    [[1.60,0.27],[2.962,0.27],[3.82,0.919],[3.346,1.47],[1.60,1.47]],
+    [[1.60,1.59],[3.243,1.59],[1.884,3.17],[1.60,3.17]] ]},
+  { id:'a180', nombre:'Ajustada, 3 paneles', nota:'Lana de 1.80 m de ancho en los rectángulos y un solo panel diagonal.', paneles:[
+    rect(0.26,0.27,1.80,1.39), rect(0.26,1.78,1.80,1.39),
+    [[2.18,0.27],[2.962,0.27],[3.82,0.919],[2.18,2.826]] ]},
+  { id:'rect', nombre:'Solo rectángulos', nota:'Toda la lana en anchos de 60 cm: ningún corte en ángulo.', paneles:[
+    rect(0.26,0.27,1.80,1.39), rect(0.26,1.78,1.80,1.39),
+    rect(2.18,0.27,0.60,1.39), rect(2.18,1.78,0.60,0.50), rect(2.90,0.58,0.60,0.90) ]},
 ];
 function area(p){let s=0;for(let i=0;i<p.length;i++){const a=p[i],b=p[(i+1)%p.length];s+=a[0]*b[1]-b[0]*a[1]}return Math.abs(s)/2}
 function rotar(p,t){const c=Math.cos(t),s=Math.sin(t);return p.map(([x,y])=>[x*c-y*s,x*s+y*c])}
@@ -119,14 +121,21 @@ function limpiar(p){const o=[];for(const q of p){const u=o[o.length-1];if(!u||Ma
   if(o.length>1&&Math.hypot(o[0][0]-o[o.length-1][0],o[0][1]-o[o.length-1][1])<1e-4)o.pop();return o}
 const min=(p,k)=>Math.min(...p.map(q=>q[k])), max=(p,k)=>Math.max(...p.map(q=>q[k]));
 
-/* Largo exterior de cada lado del marco, con esquinas a inglete */
-const MARCO = 0.02;
-function ladosMarco(p){
-  const n=p.length,d=p.map((a,i)=>{const b=p[(i+1)%n];return [b[0]-a[0],b[1]-a[1]]});
-  let s=0;p.forEach((a,i)=>{const b=p[(i+1)%n];s+=a[0]*b[1]-b[0]*a[1]});s=Math.sign(s);
-  const ex=d.map((v,i)=>{const u=d[(i+n-1)%n];return MARCO*Math.tan(s*Math.atan2(u[0]*v[1]-u[1]*v[0],u[0]*v[0]+u[1]*v[1])/2)});
-  return d.map((v,i)=>Math.hypot(v[0],v[1])+ex[i]+ex[(i+1)%n])}
-const metrosMarco=p=>ladosMarco(p).reduce((a,b)=>a+b,0);
+const lados=p=>p.map((a,i)=>{const b=p[(i+1)%p.length];return Math.hypot(b[0]-a[0],b[1]-a[1])});
+const metrosMarco=p=>lados(contorno(p,MARCO)).reduce((a,b)=>a+b,0);
+/* Espacio libre entre marcos: bordes casi paralelos y enfrentados */
+function espacios(paneles){
+  const X=paneles.map(p=>contorno(p,MARCO)),out=[];
+  X.forEach((p,i)=>X.forEach((q,j)=>{if(j<=i)return;let mej=null;
+    p.forEach((a,k)=>{const b=p[(k+1)%p.length],l=Math.hypot(b[0]-a[0],b[1]-a[1]),d=[(b[0]-a[0])/l,(b[1]-a[1])/l];
+      q.forEach((c,m)=>{const e=q[(m+1)%q.length],le=Math.hypot(e[0]-c[0],e[1]-c[1]);
+        if(((e[0]-c[0])*d[0]+(e[1]-c[1])*d[1])/le>-0.998)return;
+        const t=z=>(z[0]-a[0])*d[0]+(z[1]-a[1])*d[1],h=z=>(z[0]-a[0])*d[1]-(z[1]-a[1])*d[0],tc=t(c),te=t(e);
+        const lo=Math.max(0,te),hi=Math.min(l,tc);if(hi-lo<0.15)return;
+        const tm=(lo+hi)/2,g=h(c)+(h(e)-h(c))*(tm-tc)/(te-tc);if(g<=0||g>0.35||(mej&&mej.g<=g))return;
+        const o=[a[0]+d[0]*tm,a[1]+d[1]*tm];mej={i,j,g,a:o,b:[o[0]+d[1]*g,o[1]-d[0]*g],d}})});
+    if(mej)out.push(mej)}));
+  return out}
 
 /* Divide un panel en planchas de 60 cm, con el rollo orientado según el ángulo t */
 function dividir(panel,t,desdeMax){
@@ -208,27 +217,25 @@ function calcular(paneles,capas,rapido){
     if(!mejor||r.nota<mejor.nota)mejor=r}
   if(!mejor)return null;
   const aP=paneles.reduce((s,p)=>s+area(p),0),aL=aP*capas;
-  return {...mejor,areaPaneles:aP,areaLana:aL,cobertura:aP/area(SALA),piezas:mejor.col.length,
+  return {...mejor,areaPaneles:aP,areaLana:aL,piezas:mejor.col.length,
     sobra:mejor.n*LARGO*ANCHO-aL,retazo:(LARGO-mejor.usado[mejor.n-1]),enAngulo:mejor.cortes.filter(c=>Math.abs(c.a[0]-c.b[0])>0.01&&Math.abs(c.a[1]-c.b[1])>0.01).length,
     alLargo:mejor.cortes.filter(c=>Math.abs(c.a[1]-c.b[1])<=0.01).length}}
 
 </script>
 <script>
-const $=s=>document.querySelector(s),CLAVE='paneles-techo-v1';
-const copia=x=>JSON.parse(JSON.stringify(x)),f2=x=>x.toFixed(2),cm=x=>Math.round(x*100);
-let E={sel:'a180',capas:2,espejo:false,juntas:true,pan:Object.fromEntries(VERSIONES.map(v=>[v.id,copia(v.paneles)]))};
-try{const g=JSON.parse(localStorage.getItem(CLAVE));if(g&&VERSIONES.every(v=>Array.isArray(g.pan[v.id])))E={...E,...g}}catch(e){}
-const guardar=()=>{try{localStorage.setItem(CLAVE,JSON.stringify(E))}catch(e){}};
+const $=s=>document.querySelector(s),ROJO='#b3261e';
+const f2=x=>x.toFixed(2),cm=x=>Math.round(x*100);
+const E={sel:'a180',capas:2,espejo:false,juntas:true};
 const res={};
 const ver=()=>VERSIONES.find(v=>v.id===E.sel);
-const cambiada=id=>JSON.stringify(E.pan[id])!==JSON.stringify(VERSIONES.find(v=>v.id===id).paneles);
-const recalc=(id,rap)=>{res[id]=calcular(E.pan[id],E.capas,rap)};
+const areaExt=P=>P.reduce((s,p)=>s+area(contorno(p,MARCO)),0);
+const recalc=v=>{res[v.id]=calcular(v.paneles,E.capas)};
 const color=i=>`var(--p${i%5})`;
 
 function tabla(){
-  $('#comp tbody').innerHTML=VERSIONES.map(v=>{const r=res[v.id],mad=E.pan[v.id].reduce((s,p)=>s+metrosMarco(p),0);
-    const c=r?[f2(r.areaPaneles)+' m²',Math.round(r.cobertura*100)+' %',r.piezas,r.cortes.length,r.enAngulo,r.mCorte.toFixed(1)+' m',r.n,f2(r.sobra)+' m²']:['No cabe en un rollo','','','','','','',''];
-    return `<tr data-id="${v.id}" class="${v.id===E.sel?'sel':''}"><td><button aria-pressed="${v.id===E.sel}">${v.nombre}${cambiada(v.id)?' (modificada)':''}</button><span class="nota">${v.nota}</span></td>${c.map(x=>`<td>${x}</td>`).join('')}<td>${mad.toFixed(1)} m</td></tr>`}).join('');
+  $('#comp tbody').innerHTML=VERSIONES.map(v=>{const r=res[v.id],ext=areaExt(v.paneles),mad=v.paneles.reduce((s,p)=>s+metrosMarco(p),0);
+    const c=r?[f2(ext)+' m²',Math.round(ext/area(SALA)*100)+' %',r.piezas,r.cortes.length,r.enAngulo,r.mCorte.toFixed(1)+' m',r.n,f2(r.sobra)+' m²']:['No cabe en un rollo','','','','','','',''];
+    return `<tr data-id="${v.id}" class="${v.id===E.sel?'sel':''}"><td><button aria-pressed="${v.id===E.sel}">${v.nombre}</button><span class="nota">${v.nota}</span></td>${c.map(x=>`<td>${x}</td>`).join('')}<td>${mad.toFixed(1)} m</td></tr>`}).join('');
 }
 /* ---- plano ---- */
 const VB=[-45,-42,520,430];
@@ -241,38 +248,35 @@ function cota(a,b,c,sep,tam,peso,extra=''){ // etiqueta junto al borde a-b; sep>
   const q=px([m[0]+n[0]*sep,m[1]+n[1]*sep]),A=px(a),B=px(b);let g=Math.atan2(B[1]-A[1],B[0]-A[0])*180/Math.PI;if(g>90.01)g-=180;if(g<=-90)g+=180;
   return `<text x="${q[0].toFixed(1)}" y="${q[1].toFixed(1)}" transform="rotate(${g.toFixed(1)} ${q[0].toFixed(1)} ${q[1].toFixed(1)})" text-anchor="middle" dominant-baseline="central" font-size="${tam}" font-weight="${peso}" pointer-events="none" ${extra}>${f2(l)}</text>`}
 function plano(){
-  const P=E.pan[E.sel],r=res[E.sel],cs=centro(SALA),s=$('#plano');s.setAttribute('viewBox',VB.join(' '));
+  const P=ver().paneles,X=P.map(p=>contorno(p,MARCO)),r=res[E.sel],cs=centro(SALA),s=$('#plano');s.setAttribute('viewBox',VB.join(' '));
   let h=`<polygon points="${pts(SALA)}" fill="#f7f8f7" stroke="#4b575b" stroke-width="5" stroke-linejoin="round"/>`;
   SALA.forEach((a,i)=>{h+=cota(a,SALA[(i+1)%5],cs,-.16,13,600,'fill="#1f2a2e"')});
   const t=(p,x)=>{const q=px(p);return `<text x="${q[0]}" y="${q[1]}" text-anchor="middle" font-size="11" fill="#5d6a6e">${x}</text>`};
   h+=t([0.62,-0.24],'Pared de listones')+t([3.86,2.46],'Pared de la guitarra');
-  P.forEach((p,i)=>{h+=`<g class="panel" data-i="${i}"><polygon points="${pts(p)}" fill="${color(i)}" stroke="#6b5a44" stroke-width="4" stroke-linejoin="miter" paint-order="stroke"/></g>`});
+  P.forEach((p,i)=>{h+=`<polygon points="${pts(X[i])}" fill="#a8743f" stroke="#4a3018" stroke-width=".7"/><polygon points="${pts(p)}" fill="${color(i)}" stroke="#4a3018" stroke-width=".7"/>`;
+    p.forEach((a,j)=>{const u=px(a),v=px(X[i][j]);h+=`<line x1="${u[0]}" y1="${u[1]}" x2="${v[0]}" y2="${v[1]}" stroke="#4a3018" stroke-width=".7"/>`})});
   if(E.juntas&&r){const v=new Set();r.col.forEach(c=>{if(v.has(c.pz.nombre))return;v.add(c.pz.nombre);const pl=c.pz.plano;let m=centro(pl);
     if(c.pz.w<.3){let d=[0,0];pl.forEach((a,i)=>{const b=pl[(i+1)%pl.length];if(Math.hypot(b[0]-a[0],b[1]-a[1])>Math.hypot(...d))d=[b[0]-a[0],b[1]-a[1]]});const g=d[0]+d[1]<0?-.25:.25;m=[m[0]-d[0]*g,m[1]-d[1]*g]}
     const q=px(m);
     h+=`<polygon points="${pts(c.pz.plano)}" fill="none" stroke="#1f2a2e" stroke-opacity=".55" stroke-width="1" stroke-dasharray="5 4" pointer-events="none"/>`;
     if(area(c.pz.plano)>.05)h+=`<text x="${q[0].toFixed(1)}" y="${q[1].toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#1f2a2e" pointer-events="none">${c.pz.nombre}</text>`})}
   else P.forEach((p,i)=>{const q=px(centro(p));h+=`<text x="${q[0]}" y="${q[1]}" text-anchor="middle" dominant-baseline="central" font-size="22" font-weight="600" pointer-events="none">${String.fromCharCode(65+i)}</text>`});
-  P.forEach((p,i)=>{const c=centro(p);p.forEach((a,j)=>{const b=p[(j+1)%p.length];if(Math.hypot(a[0]-b[0],a[1]-b[1])>.3)h+=cota(a,b,c,.085,11,600,'fill="#1f2a2e"')})});
-  P.forEach((p,i)=>p.forEach((a,j)=>{const q=px(a);h+=`<g class="vert" data-i="${i}" data-j="${j}"><circle cx="${q[0]}" cy="${q[1]}" r="11" fill="transparent"/><circle cx="${q[0]}" cy="${q[1]}" r="3.6" fill="#fff" stroke="#1f2a2e" stroke-width="1.4"/></g>`}));
+  X.forEach((p,i)=>{const c=centro(p);p.forEach((a,j)=>{const b=p[(j+1)%p.length];if(Math.hypot(a[0]-b[0],a[1]-b[1])>.3)h+=cota(a,b,c,.095,11,600,'fill="#1f2a2e"')})});
+  espacios(P).forEach(e=>{ // flecha que cruza el hueco y su medida a lo largo del hueco
+    const A=px(e.a),B=px(e.b),l=Math.hypot(B[0]-A[0],B[1]-A[1]),u=[(B[0]-A[0])/l,(B[1]-A[1])/l],n=[-u[1],u[0]],pt=(o,x,y)=>(o[0]+u[0]*x+n[0]*y).toFixed(1)+' '+(o[1]+u[1]*x+n[1]*y).toFixed(1);
+    h+=`<path d="M${pt(A,0,0)}L${pt(B,0,0)}M${pt(A,2.2,1.8)}L${pt(A,0,0)}L${pt(A,2.2,-1.8)}M${pt(B,-2.2,1.8)}L${pt(B,0,0)}L${pt(B,-2.2,-1.8)}" fill="none" stroke="${ROJO}" stroke-width="1.1"/>`;
+    const sg=n[0]+n[1]<0?-1:1,x=(A[0]+B[0])/2+n[0]*22*sg,y=(A[1]+B[1])/2+n[1]*22*sg;
+    h+=`<rect x="${(x-15).toFixed(1)}" y="${(y-6.5).toFixed(1)}" width="30" height="13" rx="2.5" fill="#fff" stroke="${ROJO}" stroke-width=".8"/><text x="${x.toFixed(1)}" y="${(y+3.6).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="${ROJO}">${cm(e.g)} cm</text>`});
   s.innerHTML=h;
 }
 /* ---- datos y avisos ---- */
-const lado=(a,b,p)=>((b[0]-a[0])*(p[1]-a[1])-(b[1]-a[1])*(p[0]-a[0]))/Math.hypot(b[0]-a[0],b[1]-a[1]);
-const aPared=p=>Math.min(...SALA.map((a,i)=>lado(a,SALA[(i+1)%5],p)));
-function cruzan(p,q){const c=(a,b,d,e)=>{const s=(x,y,z)=>(y[0]-x[0])*(z[1]-x[1])-(y[1]-x[1])*(z[0]-x[0]);return s(a,b,d)*s(a,b,e)<-1e-9&&s(d,e,a)*s(d,e,b)<-1e-9};
-  const d=(p,x)=>{let k=false;for(let i=0,j=p.length-1;i<p.length;j=i++){if((p[i][1]>x[1])!==(p[j][1]>x[1])&&x[0]<(p[j][0]-p[i][0])*(x[1]-p[i][1])/(p[j][1]-p[i][1])+p[i][0])k=!k}return k};
-  return p.some((a,i)=>q.some((b,j)=>c(a,p[(i+1)%p.length],b,q[(j+1)%q.length])))||d(p,centro(q))||d(q,centro(p))}
-function convexo(p){let s=0;for(let i=0;i<p.length;i++){const k=lado(p[i],p[(i+1)%p.length],p[(i+2)%p.length]);if(Math.abs(k)<1e-3)continue;if(s&&Math.sign(k)!==s)return false;s=Math.sign(k)}return true}
 function datos(){
-  const r=res[E.sel],P=E.pan[E.sel],v=ver(),L=i=>String.fromCharCode(65+i),av=[];
-  $('#titulo').textContent=v.nombre+(cambiada(v.id)?' (modificada)':'');$('#reset').disabled=!cambiada(v.id);
-  $('#datos').innerHTML=P.map((p,i)=>`<dt>Panel ${L(i)}</dt><dd>${f2(area(p))} m²</dd>`).join('')+(r?`<dt>Lana que se usa</dt><dd>${f2(r.areaLana)} m²</dd><dt>Rollos</dt><dd>${r.n}</dd>`:'');
-  P.forEach((p,i)=>{const d=Math.min(...p.map(aPared));if(d<0)av.push(`El panel ${L(i)} se sale de la sala.`);else if(d<.05)av.push(`El panel ${L(i)} queda a ${cm(d)} cm de la pared.`);
-    if(!convexo(p))av.push(`El panel ${L(i)} tiene una esquina hacia adentro; el plan de corte puede pedir más lana de la necesaria.`);
-    for(let j=i+1;j<P.length;j++)if(cruzan(p,P[j]))av.push(`Los paneles ${L(i)} y ${L(j)} se superponen.`)});
-  if(r){const n=new Set(r.col.filter(c=>c.pz.w<.2).map(c=>c.pz.nombre));if(n.size)av.push(`Planchas de menos de 20 cm de ancho: ${[...n].sort().join(', ')}.`)}
-  $('#avisos').innerHTML=av.map(a=>`<li>${a}</li>`).join('');
+  const r=res[E.sel],v=ver(),L=i=>String.fromCharCode(65+i);
+  $('#titulo').textContent=v.nombre;
+  $('#datos').innerHTML=espacios(v.paneles).map(e=>`<dt>Espacio entre ${L(e.i)} y ${L(e.j)}</dt><dd>${cm(e.g)} cm</dd>`).join('')
+    +`<dt>Grosor de la madera</dt><dd>${cm(MARCO)} cm</dd><dt>Lana que se usa</dt><dd>${f2(r.areaLana)} m²</dd><dt>Rollos</dt><dd>${r.n}</dd>`;
+  const n=new Set(r.col.filter(c=>c.pz.w<.2).map(c=>c.pz.nombre));
+  $('#avisos').innerHTML=n.size?`<li>Planchas de menos de 20 cm de ancho: ${[...n].sort().join(', ')}.</li>`:'';
 }
 /* ---- rollos ---- */
 function rollos(){
@@ -290,30 +294,19 @@ function rollos(){
 }
 const punto=p=>{const v=cm(p[1]);return `${cm(p[0])} cm, ${v<=0?'borde 1':v>=60?'borde 2':'a '+v+' cm del borde 1'}`};
 function madera(){
-  const P=E.pan[E.sel];
-  $('#madera tbody').innerHTML=P.map((p,i)=>`<tr><td>${String.fromCharCode(65+i)}</td><td>${ladosMarco(p).map(f2).join(' + ')} m</td><td>${f2(metrosMarco(p))} m</td></tr>`).join('')
-    +`<tr><td><strong>Total</strong></td><td></td><td><strong>${f2(P.reduce((s,p)=>s+metrosMarco(p),0))} m</strong></td></tr>`;
+  const P=ver().paneles;
+  $('#madera tbody').innerHTML=P.map((p,i)=>`<tr><td>${String.fromCharCode(65+i)}</td><td>${lados(p).map(f2).join(' · ')} m</td><td>${lados(contorno(p,MARCO)).map(f2).join(' · ')} m</td><td>${f2(metrosMarco(p))} m</td></tr>`).join('')
+    +`<tr><td><strong>Total</strong></td><td></td><td></td><td><strong>${f2(P.reduce((s,p)=>s+metrosMarco(p),0))} m</strong></td></tr>`;
 }
 function pintar(){tabla();plano();datos();rollos();madera()}
 
 /* ---- interacción ---- */
-$('#comp tbody').addEventListener('click',e=>{const t=e.target.closest('tr');if(!t)return;const foco=e.target.closest('button');E.sel=t.dataset.id;guardar();pintar();if(foco)$('#comp tr.sel button').focus()});
-document.querySelectorAll('[name=vista]').forEach(i=>{i.checked=(i.value==='1')===E.espejo;i.onchange=()=>{E.espejo=i.value==='1';guardar();plano()}});
-document.querySelectorAll('[name=capas]').forEach(i=>{i.checked=+i.value===E.capas;i.onchange=()=>{E.capas=+i.value;guardar();VERSIONES.forEach(v=>recalc(v.id));pintar()}});
-$('#juntas').checked=E.juntas;$('#juntas').onchange=e=>{E.juntas=e.target.checked;guardar();plano()};
-$('#reset').onclick=()=>{E.pan[E.sel]=copia(ver().paneles);guardar();recalc(E.sel);pintar()};
-let D=null,cuadro=0;const sv=$('#plano');
-const donde=e=>{const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(sv.getScreenCTM().inverse());return [(E.espejo?430-p.x:p.x)/100,p.y/100]};
-sv.addEventListener('pointerdown',e=>{const g=e.target.closest('.vert,.panel');if(!g)return;e.preventDefault();sv.setPointerCapture(e.pointerId);
-  D={i:+g.dataset.i,j:g.dataset.j===undefined?null:+g.dataset.j,o:donde(e),base:copia(E.pan[E.sel][+g.dataset.i]),movio:false}});
-sv.addEventListener('pointermove',e=>{if(!D)return;const q=donde(e),r=x=>Math.round(x*100)/100,dx=r(q[0]-D.o[0]),dy=r(q[1]-D.o[1]);if(!dx&&!dy&&!D.movio)return;D.movio=true;
-  const n=copia(D.base),m=a=>[+(a[0]+dx).toFixed(3),+(a[1]+dy).toFixed(3)];if(D.j===null)D.nuevo=n.map(m);else{n[D.j]=m(n[D.j]);D.nuevo=n}
-  if(area(D.nuevo)<.02)return;E.pan[E.sel][D.i]=D.nuevo;
-  if(!cuadro)cuadro=requestAnimationFrame(()=>{cuadro=0;recalc(E.sel,true);plano();datos();tabla();madera()})});
-const soltar=()=>{if(!D)return;const m=D.movio;D=null;if(m){if(cuadro){cancelAnimationFrame(cuadro);cuadro=0}guardar();recalc(E.sel);pintar()}};
-sv.addEventListener('pointerup',soltar);sv.addEventListener('pointercancel',soltar);
+$('#comp tbody').addEventListener('click',e=>{const t=e.target.closest('tr');if(!t)return;const foco=e.target.closest('button');E.sel=t.dataset.id;pintar();if(foco)$('#comp tr.sel button').focus()});
+document.querySelectorAll('[name=vista]').forEach(i=>{i.checked=i.value==='0';i.onchange=()=>{E.espejo=i.value==='1';plano()}});
+document.querySelectorAll('[name=capas]').forEach(i=>{i.checked=+i.value===E.capas;i.onchange=()=>{E.capas=+i.value;VERSIONES.forEach(recalc);pintar()}});
+$('#juntas').checked=true;$('#juntas').onchange=e=>{E.juntas=e.target.checked;plano()};
 
-VERSIONES.forEach(v=>recalc(v.id));pintar();
+VERSIONES.forEach(recalc);pintar();
 </script>
 </body>
 </html>
