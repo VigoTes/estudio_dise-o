@@ -21,7 +21,9 @@ Diseño de los paneles acústicos para el techo de un estudio-oficina.
 - Prioridad: pocos cortes, porque la lana suelta fibras irritantes. Después, cubrir casi todo el techo.
 - Uso del estudio: mezclar, grabar, tocar guitarra y llamadas.
 - Precios: S/ 40 por rollo y S/ 22 por tabla.
-- Sin confirmar: altura del cuarto (supuesta 2.40 m), qué hay en la pared de 1.48 m y las medidas de puertas y listones.
+- Usa parlantes para mezclar y producir, y audífonos para grabar.
+- El cuarto mide 2.40 m de altura. La pared de 1.48 m es una ventana de vidrio. En el tramo libre de la pared de 3.12 m, junto a la puerta, está el interruptor de la luz: ahí no va ningún panel.
+- Estimado de las imágenes, sin confirmar: puertas, listones, muebles y el ancho de la franja azul del escritorio (unos 141 cm).
 
 ## Cómo está hecha la página
 

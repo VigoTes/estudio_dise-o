@@ -59,7 +59,8 @@ h3{font-size:17px;margin:18px 0 4px}.rollo h4{font-size:16px;margin:0 0 4px}.pas
       <li><strong>P1.</strong> El más importante. En esa zona rebotan los parlantes hacia tus oídos (líneas punteadas).</li>
       <li><strong>P2.</strong> Baja el rebote a tu costado, entre P1 y la puerta.</li>
       <li><strong>P3</strong> y <strong>P4.</strong> Bajan la reverberación general. Para grabar voz, ponte de espaldas a ellos, con el micrófono apuntando hacia ti.</li>
-      <li><strong>P5.</strong> Corta el eco entre la pared del escritorio y la del fondo, que son paralelas.</li>
+      <li><strong>P5.</strong> Va en horizontal, sobre los monitores. Corta el eco entre la pared del escritorio y la del fondo, que son paralelas.</li>
+      <li><strong>Ventana.</strong> El vidrio refleja mucho y devuelve parte del parlante derecho hacia ti. Ponle una cortina gruesa, con pliegues, y ciérrala al mezclar y al grabar.</li>
     </ul>
   </div>
 </section>
@@ -86,16 +87,16 @@ h3{font-size:17px;margin:18px 0 4px}.rollo h4{font-size:16px;margin:0 0 4px}.pas
   <h2>Costos</h2>
   <div class="tabla"><table id="costos"><thead><tr>
     <th title="Parte del proyecto.">Parte</th><th title="Rollos de lana de 10 × 0.60 m, a S/ 40 cada uno.">Rollos</th><th title="Tablas de 19 × 90 × 3200 mm, a S/ 22 cada una.">Tablas</th><th title="Suma de rollos y tablas.">Costo</th></tr></thead><tbody></tbody></table></div>
-  <p class="suave" style="margin-top:12px">No incluye tela, cuerda de nailon, tornillos ni fijaciones.</p>
+  <p class="suave" style="margin-top:12px">No incluye tela, cuerda de nailon, tornillos, fijaciones ni la cortina.</p>
 </section>
 
 <section>
   <h2>Antes de cortar o perforar</h2>
-  <p>La altura del cuarto está supuesta en 2.40 m. Las puertas, los listones, la guitarra y los muebles están estimados a partir de tus imágenes. Mídelos, sobre todo el tramo libre de la pared de 3.12, donde P5 entra con unos 16 cm a cada lado.</p>
+  <p><strong>Mide el ancho de la franja azul.</strong> P5 mide 143.8 cm y calculo que la franja tiene unos 141 cm. Si las franjas oscuras están al mismo nivel, el panel las tapa un par de centímetros. Si sobresalen, apóyalo sobre ellas: el aire que queda detrás ayuda.</p>
+  <p>Las puertas, la guitarra, los monitores y los muebles están estimados a partir de tus imágenes. Mídelos antes de perforar.</p>
   <p>Si se te estropea una plancha, los sobrantes ya no alcanzan para otra: haría falta un rollo más (S/ 40).</p>
-  <p>No cuento con la pared de 1.48, porque no sé si es ventana, vidrio o pared.</p>
   <p>Si puedes, separa los paneles unos 5 cm de la pared: absorben mejor los graves. Cuélgalos del marco de madera, nunca de la tela, y con fijaciones para el tipo de pared que tengas.</p>
-  <p>Coloca primero P1, P2 y P5 y escucha. Si el cuarto ya te suena bien, P3 y P4 pueden esperar.</p>
+  <p>Coloca los parlantes a la misma altura que tus oídos y a igual distancia de ti. Para mezclar, instala primero P1, P5 y P2, y escucha. Si el cuarto ya te suena bien, P3 y P4 pueden esperar.</p>
 </section>
 </main>
 
@@ -110,12 +111,17 @@ const PAREDES=[
     {t:'Mueble',de:0,a:0.60,alto:0.75},{t:'Puerta',de:2.63,a:3.44,alto:2.10}]},
   {id:'3.36',a:[2.11,3.44],b:[4.30,0.892],nombre:'Pared de 3.36, la de la guitarra',cosas:[
     {t:'Puff',de:1.0,a:1.9,alto:0.55},{t:'Guitarra',de:2.62,a:2.94,alto:2.0,base:1.0}]},
-  {id:'3.12',a:[3.12,0],b:[0,0],nombre:'Pared de 3.12, frente al escritorio',cosas:[
+  {id:'2.11',a:[0,3.44],b:[2.11,3.44],nombre:'Pared de 2.11, la del escritorio',cosas:[
+    {t:'Franja oscura',de:0,a:0.35,alto:ALTURA},{t:'Franja oscura',de:1.76,a:2.11,alto:ALTURA},
+    {t:'Monitores',de:0.50,a:1.61,alto:1.15,base:0.85},{t:'Escritorio',de:0.30,a:1.80,alto:0.75}]},
+  {id:'1.48',a:[4.30,0.892],b:[3.12,0],cosas:[{t:'Ventana',de:0.05,a:1.43,alto:2.1}]},
+  {id:'3.12',a:[3.12,0],b:[0,0],cosas:[{t:'Interruptor',de:0.40,a:0.52,alto:1.2},
     {t:'Puerta',de:0.96,a:1.83,alto:2.10},{t:'Listones',de:1.83,a:3.12,alto:ALTURA}]}];
 const PANELES=[
   {n:'P1',pared:0,centro:0.70,abajo:0.80,capas:2},{n:'P2',pared:0,centro:1.70,abajo:0.50,capas:2},
   {n:'P3',pared:1,centro:0.90,abajo:0.50,capas:2},{n:'P4',pared:1,centro:1.75,abajo:0.50,capas:2},
-  {n:'P5',pared:2,centro:0.48,abajo:0.50,capas:2}];
+  {n:'P5',pared:2,centro:1.055,abajo:1.30,capas:2,horizontal:true}];
+const anchoDe=p=>p.horizontal?ALTO:ANCHO, altoDe=p=>p.horizontal?ANCHO:ALTO;
 const largoDe=w=>Math.hypot(w.b[0]-w.a[0],w.b[1]-w.a[1]);
 /* Reparte piezas en tiras: cada tira tiene largo y la pérdida por corte; primera donde quepa */
 function repartir(piezas,tiras,nueva,corte){
@@ -149,39 +155,40 @@ $('#costos tbody').innerHTML=[['Techo, 3 paneles',TECHO],['Paredes, 5 paneles',E
   const caja=(x,y,w,h)=>[[x,y],[x+w,y],[x+w,y+h],[x,y+h]];
   const en=(w,d,f)=>{const l=largoDe(w),u=[(w.b[0]-w.a[0])/l,(w.b[1]-w.a[1])/l];let n=[-u[1],u[0]];if(n[0]*(1.8-w.a[0])+n[1]*(1.6-w.a[1])<0)n=[-n[0],-n[1]];return [w.a[0]+u[0]*d+n[0]*f,w.a[1]+u[1]*d+n[1]*f]};
   let h=`<polygon points="${P(SALA)}" fill="#f7f8f7" stroke="#4b575b" stroke-width="5" stroke-linejoin="round"/>`;
-  PAREDES.forEach(w=>w.cosas.filter(c=>['Puerta','Listones'].includes(c.t)).forEach(c=>{const a=px(en(w,c.de,0)),b=px(en(w,c.a,0)),m=px(en(w,(c.de+c.a)/2,.12));
-    h+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${c.t==='Puerta'?'#c89b62':'#8a6a45'}" stroke-width="6" ${c.t==='Puerta'?'':'stroke-dasharray="4 2"'}/>`+txt(m[0],m[1],c.t,w.id==='3.44'?`fill="#5d6a6e" transform="rotate(-90 ${m[0]} ${m[1]})"`:'fill="#5d6a6e"')}));
+  PAREDES.forEach(w=>w.cosas.filter(c=>['Puerta','Listones','Ventana','Interruptor'].includes(c.t)).forEach(c=>{const a=px(en(w,c.de,0)),b=px(en(w,c.a,0)),m=px(en(w,(c.de+c.a)/2,.12));
+    h+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${{Puerta:'#c89b62',Listones:'#8a6a45',Ventana:'#8ec5e2',Interruptor:'#b3261e'}[c.t]}" stroke-width="6" ${c.t==='Listones'?'stroke-dasharray="4 2"':''}/>`+txt(m[0],m[1],c.t,{'3.44':`fill="#5d6a6e" transform="rotate(-90 ${m[0]} ${m[1]})"`,'1.48':`fill="#5d6a6e" transform="rotate(-37 ${m[0]} ${m[1]})"`}[w.id]||'fill="#5d6a6e"')}));
   const mueble=(q,t,r=0)=>{const c=px([(q[0][0]+q[2][0])/2,(q[0][1]+q[2][1])/2]);return `<polygon points="${P(q)}" fill="#e4e6e3" stroke="#a9b1ae"/>`+(t?txt(c[0],c[1]+r,t,'fill="#5d6a6e"'):'')};
-  h+=mueble(caja(.30,2.80,1.50,.62),'Escritorio',-14);
+  h+=mueble(caja(.30,2.80,1.50,.62),'');
   const silla=[1.055,2.35],par=[[.55,3.10],[1.55,3.10]];
   par.forEach(s=>{const t=silla[0]/(silla[0]+s[0]),y=silla[1]+t*(s[1]-silla[1]),A=px(s),B=px([0,y]),C=px(silla);
     h+=`<path d="M${A}L${B}L${C}" fill="none" stroke="#b3261e" stroke-width="1.2" stroke-dasharray="5 4"/>`});
+  {const c=px([1.46,2.88]);h+=txt(c[0],c[1],'Escritorio','fill="#5d6a6e"')}
   par.forEach(s=>{h+=`<polygon points="${P(caja(s[0]-.09,s[1]-.09,.18,.18))}" fill="#3b4649"/>`});
   {const c=px(silla);h+=`<circle cx="${c[0]}" cy="${c[1]}" r="19" fill="#3b4649"/>`+txt(c[0],c[1],'Tú','fill="#fff" font-weight="600"')}
   {const c=px(en(PAREDES[1],1.45,.62));h+=`<circle cx="${c[0]}" cy="${c[1]}" r="34" fill="#e4e6e3" stroke="#a9b1ae"/>`+txt(c[0],c[1],'Puff','fill="#5d6a6e"')}
   {const c=px(en(PAREDES[1],2.78,.10));h+=txt(c[0]-22,c[1]+12,'Guitarra','fill="#5d6a6e"')+`<line x1="${px(en(PAREDES[1],2.62,.05))[0]}" y1="${px(en(PAREDES[1],2.62,.05))[1]}" x2="${px(en(PAREDES[1],2.94,.05))[0]}" y2="${px(en(PAREDES[1],2.94,.05))[1]}" stroke="#3b4649" stroke-width="5"/>`}
-  PANELES.forEach(p=>{const w=PAREDES[p.pared],d=p.centro-ANCHO/2,e=p.centro+ANCHO/2,m=px(en(w,p.centro,.26));
+  PANELES.forEach(p=>{const w=PAREDES[p.pared],d=p.centro-anchoDe(p)/2,e=p.centro+anchoDe(p)/2,m=px(en(w,p.centro,.26));
     h+=`<polygon points="${P([en(w,d,.03),en(w,e,.03),en(w,e,.03+FONDO),en(w,d,.03+FONDO)])}" fill="${col(p.n)}" stroke="#4a3018" stroke-width="1.6"/><circle cx="${m[0]}" cy="${m[1]}" r="12" fill="#fff" stroke="#4a3018" stroke-width="1.2"/>`+txt(m[0],m[1],p.n,'font-weight="700"')});
   [['2.11',[1.055,3.60]],['3.44',[-.17,1.72],-90],['3.12',[1.56,-.17]],['1.48',[3.83,.30]],['3.36',[3.35,2.28]]].forEach(([t,p,g])=>{const q=px(p);h+=txt(q[0],q[1],t,`font-weight="600" ${g?`transform="rotate(${g} ${q[0]} ${q[1]})"`:''}`)});
   $('#lugar').setAttribute('viewBox','-30 -30 490 404');$('#lugar').innerHTML=h;
 })();
 
 /* ---- paredes de frente ---- */
-$('#muros').innerHTML=PAREDES.map((w,i)=>{
+$('#muros').innerHTML=PAREDES.map((w,i)=>{if(!w.nombre)return '';
   const L=largoDe(w),X=d=>(w.derecha?L-d:d)*100,Y=z=>(ALTURA-z)*100;
   const barra=(de,a,z0,z1,at)=>`<rect x="${Math.min(X(de),X(a)).toFixed(1)}" y="${Y(z1).toFixed(1)}" width="${((a-de)*100).toFixed(1)}" height="${((z1-z0)*100).toFixed(1)}" ${at}/>`;
   let h=`<rect width="${L*100}" height="${ALTURA*100}" fill="#f7f8f7" stroke="#4b575b" stroke-width="3"/>`;
-  w.cosas.forEach(c=>{const m=X((c.de+c.a)/2);h+=barra(c.de,c.a,c.base||0,c.alto,c.t==='Puerta'?'fill="#ecd9bd" stroke="#c89b62"':c.t==='Listones'?'fill="#d9c3a3" stroke="#8a6a45"':'fill="#e4e6e3" stroke="#a9b1ae"');
-    h+=txt(m,c.t==='Mueble'?Y(.3):c.t==='Puff'?Y(.12):Y(((c.base||0)+c.alto)/2),c.t,`fill="#5d6a6e"${c.t==='Guitarra'?` transform="rotate(-90 ${m} ${Y(1.5)})"`:''}`)});
+  w.cosas.forEach(c=>{const m=X((c.de+c.a)/2);h+=barra(c.de,c.a,c.base||0,c.alto,c.t==='Puerta'?'fill="#ecd9bd" stroke="#c89b62"':c.t==='Franja oscura'?'fill="#8d9496" stroke="none"':'fill="#e4e6e3" stroke="#a9b1ae"');
+    if(c.t!=='Franja oscura')h+=txt(m,c.t==='Mueble'?Y(.3):c.t==='Puff'?Y(.12):c.t==='Monitores'?Y(1.0):Y(((c.base||0)+c.alto)/2),c.t,`fill="#5d6a6e"${c.t==='Guitarra'?` transform="rotate(-90 ${m} ${Y(1.5)})"`:''}`)});
   const ps=PANELES.filter(p=>p.pared===i);
-  ps.forEach(p=>{const x=X(p.centro),a=p.centro-ANCHO/2,b=p.centro+ANCHO/2;
-    h+=barra(a,b,p.abajo,p.abajo+ALTO,'fill="#a8743f" stroke="#4a3018"')+barra(a+MARCO,b-MARCO,p.abajo+MARCO,p.abajo+ALTO-MARCO,`fill="${col(p.n)}" stroke="#4a3018" stroke-width=".7"`)
-      +txt(x,Y(p.abajo+ALTO/2)-10,p.n,'font-size="20" font-weight="700" style="font-size:20px"')+txt(x,Y(p.abajo+ALTO/2)+12,`${cm(ANCHO)} × ${cm(ALTO)}`)
-      +`<path d="M${x} ${Y(p.abajo)}V${Y(0)}M${x-4} ${Y(p.abajo)+.5}h8M${x-4} ${Y(0)}h8" stroke="${AZUL}" stroke-width="1.3"/><rect x="${x-14}" y="${Y(p.abajo/2)-8}" width="28" height="16" rx="3" fill="#fff" stroke="${AZUL}" stroke-width=".8"/>`+txt(x,Y(p.abajo/2),cm(p.abajo),`font-weight="700" fill="${AZUL}"`)});
+  ps.forEach(p=>{const x=X(p.centro),a=p.centro-anchoDe(p)/2,b=p.centro+anchoDe(p)/2,H=altoDe(p),xc=p.horizontal?x+50:x;
+    h+=barra(a,b,p.abajo,p.abajo+H,'fill="#a8743f" stroke="#4a3018"')+barra(a+MARCO,b-MARCO,p.abajo+MARCO,p.abajo+H-MARCO,`fill="${col(p.n)}" stroke="#4a3018" stroke-width=".7"`)
+      +txt(x,Y(p.abajo+H/2)-10,p.n,'font-size="20" font-weight="700" style="font-size:20px"')+txt(x,Y(p.abajo+H/2)+12,`${cm(anchoDe(p))} × ${cm(H)}`)
+      +`<path d="M${xc} ${Y(p.abajo)}V${Y(0)}M${xc-4} ${Y(p.abajo)+.5}h8M${xc-4} ${Y(0)}h8" stroke="${AZUL}" stroke-width="1.3"/><rect x="${xc-14}" y="${Y(p.abajo/2)-8}" width="28" height="16" rx="3" fill="#fff" stroke="${AZUL}" stroke-width=".8"/>`+txt(xc,Y(p.abajo/2),cm(p.abajo),`font-weight="700" fill="${AZUL}"`)});
   // cadena horizontal: esquina, bordes de paneles y primer obstáculo después del último panel
-  const m=[0];ps.forEach(p=>m.push(p.centro-ANCHO/2,p.centro+ANCHO/2));const u=m[m.length-1],o=w.cosas.filter(c=>c.de>=u).sort((a,b)=>a.de-b.de)[0];if(o)m.push(o.de);m.push(L);
+  const m=[0];ps.forEach(p=>m.push(p.centro-anchoDe(p)/2,p.centro+anchoDe(p)/2));const u=m[m.length-1],o=w.cosas.filter(c=>c.de>=u).sort((a,b)=>a.de-b.de)[0];if(o)m.push(o.de);m.push(L);
   const y=ALTURA*100+14;m.forEach((d,k)=>{h+=`<path d="M${X(d)} ${y-5}v10" stroke="${AZUL}" stroke-width="1.4"/>`;if(!k)return;const a=X(m[k-1]),b=X(d);h+=`<path d="M${a} ${y}H${b}" stroke="${AZUL}"/>`+txt((a+b)/2,y+14,cm(d-m[k-1]),`font-weight="700" fill="${AZUL}"`)});
-  const esq=w.id==='3.12'?'Esquina con la pared de 1.48':'Esquina del escritorio';
+  const esq=w.id==='2.11'?'Esquina con la pared de 3.44':'Esquina del escritorio';
   h+=`<text x="${X(0)}" y="${y+36}" text-anchor="${w.derecha?'end':'start'}" font-size="12" fill="#5d6a6e">${esq}</text>`;
   return `<div><h3>${w.nombre}</h3><div class="tabla"><svg viewBox="-4 -4 360 ${ALTURA*100+62}" style="max-width:520px" role="img" aria-label="${w.nombre}">${h}</svg></div></div>`}).join('');
 
