@@ -52,8 +52,8 @@ details{margin-top:6px}summary{cursor:pointer;color:var(--acento)}details table{
     <svg id="plano" role="img" aria-label="Plano del techo a escala"></svg>
     <div class="ctl">
       <fieldset><legend>Vista</legend>
-        <label><input type="radio" name="vista" value="0" checked> Desde arriba, como en tus imágenes</label>
-        <label><input type="radio" name="vista" value="1"> Desde abajo, mirando al techo</label>
+        <label><input type="radio" name="vista" value="0"> Desde arriba, como en tus imágenes</label>
+        <label><input type="radio" name="vista" value="1" checked> Desde abajo, mirando al techo</label>
         <button class="b" id="girar" type="button">Rotar 90°</button></fieldset>
       <fieldset><label><input type="checkbox" id="juntas" checked> Mostrar las planchas de cada panel</label></fieldset>
       <dl id="datos"></dl>
@@ -226,7 +226,7 @@ function calcular(paneles,capas,rapido){
 const $=s=>document.querySelector(s),ROJO='#b3261e';
 const f2=x=>x.toFixed(2),cm=x=>Math.round(x*100);
 const CAPAS=2; // siempre doble plancha
-const E={sel:'a180',espejo:false,giro:0,juntas:true};
+const E={sel:'a180',espejo:true,giro:2,juntas:true};
 const res={};
 const ver=()=>VERSIONES.find(v=>v.id===E.sel);
 const areaExt=P=>P.reduce((s,p)=>s+area(contorno(p,MARCO)),0);
@@ -312,7 +312,7 @@ function pintar(){tabla();plano();datos();rollos();madera()}
 
 /* ---- interacción ---- */
 $('#comp tbody').addEventListener('click',e=>{const t=e.target.closest('tr');if(!t)return;const foco=e.target.closest('button');E.sel=t.dataset.id;pintar();if(foco)$('#comp tr.sel button').focus()});
-document.querySelectorAll('[name=vista]').forEach(i=>{i.checked=i.value==='0';i.onchange=()=>{E.espejo=i.value==='1';plano()}});
+document.querySelectorAll('[name=vista]').forEach(i=>{i.checked=(i.value==='1')===E.espejo;i.onchange=()=>{E.espejo=i.value==='1';plano()}});
 $('#girar').onclick=()=>{E.giro=(E.giro+1)%4;plano()};
 $('#juntas').checked=true;$('#juntas').onchange=e=>{E.juntas=e.target.checked;plano()};
 
