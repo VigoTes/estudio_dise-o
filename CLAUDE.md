@@ -23,7 +23,8 @@ Diseño de los paneles acústicos para el techo de un estudio-oficina.
 - Precios: S/ 40 por rollo y S/ 22 por tabla.
 - Usa parlantes para mezclar y producir, y audífonos para grabar.
 - El cuarto mide 2.40 m de altura. La pared de 1.48 m es una ventana de vidrio. En el tramo libre de la pared de 3.12 m, junto a la puerta, está el interruptor de la luz: ahí no va ningún panel.
-- Estimado de las imágenes, sin confirmar: puertas, listones y muebles.
+- La puerta de la pared de 3.44 m mide 76 cm en total; se supone pegada a la esquina con la de 3.12 m.
+- Estimado de las imágenes, sin confirmar: la otra puerta, listones y muebles.
 
 ## Cómo está hecha la página
 
