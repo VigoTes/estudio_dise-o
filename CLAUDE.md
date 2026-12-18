@@ -7,7 +7,7 @@ Diseño de los paneles acústicos para el techo de un estudio-oficina.
 - `techo_3_paneles.html`: página en la que se trabaja ahora. Es el diseño elegido por el usuario: 3 paneles con todos los lados a 24 cm de las paredes. Los contornos están en `PANELES`.
 - `paneles_techo.html`: comparación anterior de 4 distribuciones. Se conserva como referencia.
 - Cada página es un solo archivo, sin dependencias ni compilación; se abre con doble clic. El motor está copiado en las dos.
-- `medidas_estudio.jpeg`: medidas de la sala, vista desde arriba.
+- `medidas_estudio.jpeg`: medidas de la sala. Está vista desde abajo, mirando al techo (el mástil de la guitarra apunta hacia él), igual que `propuesta1.jpeg`.
 - `propuesta1.jpeg`: idea inicial de distribución. Está girada 180° respecto a la anterior; la página usa esta orientación.
 
 ## Datos fijos
@@ -28,7 +28,7 @@ Diseño de los paneles acústicos para el techo de un estudio-oficina.
 - El plano muestra medidas exteriores el espacio libre entre marcos (`espacios()`, en rojo) y entre marco y pared (`espaciosPared()`, en azul).
 - Las piezas se pueden girar 180° en el rollo, pero no voltear.
 - El gráfico no es interactivo: no se arrastran paneles ni esquinas (decisión del usuario). Solo cambia la vista: desde arriba o desde abajo, y giros de 90°.
-- Vista por defecto (pedida por el usuario): pared de 2.11 m arriba y la de 3.44 m a la izquierda. Corresponde a mirar el techo desde abajo (`espejo:true, giro:2`).
+- Vista por defecto (pedida por el usuario): pared de 2.11 m arriba y la de 3.44 m a la izquierda. Corresponde a ver la sala desde arriba, como un plano de piso (`espejo:true, giro:2`). Mirando al escritorio, la pared de 3.44 queda a la izquierda y la de la guitarra a la derecha.
 
 ## Forma de trabajo
 
