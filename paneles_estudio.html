@@ -50,7 +50,7 @@ h3{font-size:17px;margin:18px 0 4px}.rollo h4{font-size:16px;margin:0 0 4px}.pas
 
 <section id="s-techo">
   <h2>Techo: P1, P2 y P3</h2>
-  <p class="suave">Las medidas negras son exteriores, en metros, con la madera incluida. En rojo, el espacio libre entre un marco y otro; en azul, entre el marco y la pared. La franja marrón de P1 y P2 es el travesaño, que va por detrás.</p>
+  <p class="suave">Las medidas negras son exteriores, en metros, con la madera incluida. En rojo, el espacio libre entre un marco y otro; en azul, entre el marco y la pared. En marrón, las puertas, en cm. La franja marrón de P1 y P2 es el travesaño, que va por detrás.</p>
   <div class="cols">
     <svg id="plano" role="img" aria-label="Plano del techo a escala"></svg>
     <div class="ctl">
@@ -67,7 +67,7 @@ h3{font-size:17px;margin:18px 0 4px}.rollo h4{font-size:16px;margin:0 0 4px}.pas
 
 <section id="s-paredes">
   <h2>Paredes: P4 a P9</h2>
-  <p class="suave">El cuarto visto desde arriba, con el escritorio en la pared de 2.11. Los muebles están ubicados a ojo a partir de tu imagen.</p>
+  <p class="suave">El cuarto visto desde arriba, con el escritorio en la pared de 2.11. En azul, las medidas de las puertas, en cm. Los muebles están ubicados a ojo a partir de tu imagen.</p>
   <div class="cols">
     <svg id="lugar" role="img" aria-label="Plano del cuarto con los paneles de pared"></svg>
     <ul class="guia">
@@ -106,7 +106,7 @@ h3{font-size:17px;margin:18px 0 4px}.rollo h4{font-size:16px;margin:0 0 4px}.pas
   <h2>Antes de empezar</h2>
   <h3>Mide primero</h3>
   <p>La forma de la sala sale de tus cinco medidas, suponiendo que la pared de 3.44 está a escuadra con las de 3.12 y 2.11. Mide las dos diagonales del techo antes de fabricar P1, P2 y P3.</p>
-  <p>La puerta de la pared de 3.44 mide 76 cm. Si llega hasta la esquina del fondo, P6 queda a 18 cm de ella. La otra puerta, la guitarra y los muebles están estimados: mídelos antes de perforar.</p>
+  <p>La puerta de la pared de 3.44 mide 76 cm. Si llega hasta la esquina del fondo, P6 queda a 18 cm de ella. La guitarra, el interruptor, los muebles y la altura de las puertas están estimados: mídelos antes de perforar.</p>
   <h3>Al cortar y armar</h3>
   <p>El cálculo no deja holgura por corte. Corta primero una pieza de prueba y comprueba cómo entra en el marco.</p>
   <p>La tabla tiene 90 mm de alto y la doble plancha mide 100 mm: la lana queda 1 cm más alta que el marco. En P1 y P2, el travesaño la comprime por detrás. En los demás se comprime al cerrar el panel, o se deja sobresalir por detrás.</p>
@@ -276,12 +276,18 @@ const PAREDES=[
     {t:'Puff',de:1.0,a:1.9,alto:0.55},{t:'Guitarra',de:2.62,a:2.94,alto:2.0,base:1.0}]},
   {id:'2.11',a:[0,3.44],b:[2.11,3.44],cosas:[]},
   {id:'1.48',a:[4.30,0.892],b:[3.12,0],cosas:[{t:'Ventana',de:0.05,a:1.43,alto:2.1}]},
-  {id:'3.12',a:[3.12,0],b:[0,0],cosas:[{t:'Interruptor',de:0.40,a:0.52,alto:1.2},
-    {t:'Puerta',de:0.96,a:1.83,alto:2.10},{t:'Listones',de:1.83,a:3.12,alto:ALTURA}]}];
+  {id:'3.12',a:[3.12,0],b:[0,0],nombre:'Pared de 3.12, la del fondo',esquina:'Esquina de la ventana',cosas:[ // desde la ventana: 97 + 87 + 44 + 75 + 9 cm
+    {t:'Interruptor',de:0.40,a:0.52,alto:1.22,base:1.10},{t:'Puerta',de:0.97,a:1.84,alto:2.10},{t:'Listones',de:1.84,a:2.28,alto:ALTURA},
+    {t:'Puerta',de:2.28,a:3.03,alto:2.10},{t:'Listones',de:3.03,a:3.12,alto:ALTURA,mudo:true}]}];
 const MUROS=[ // siguen la numeración del techo: P4 a P9
   {n:'P4',pared:0,centro:0.60},{n:'P5',pared:0,centro:1.39},{n:'P6',pared:0,centro:2.18},
   {n:'P7',pared:1,centro:0.52},{n:'P8',pared:1,centro:1.31},{n:'P9',pared:1,centro:2.10}].map(p=>({...p,abajo:0.80}));
 const largoDe=w=>Math.hypot(w.b[0]-w.a[0],w.b[1]-w.a[1]);
+const enPared=(w,d)=>{const l=largoDe(w);return [w.a[0]+(w.b[0]-w.a[0])*d/l,w.a[1]+(w.b[1]-w.a[1])*d/l]};
+/* Tramos con medida de las paredes con puertas: en la de 3.12 toda la pared, en la de 3.44 solo la puerta */
+const PUERTAS=PAREDES.flatMap(w=>{const p=w.cosas.filter(c=>c.t==='Puerta').sort((a,b)=>a.de-b.de);if(!p.length)return [];
+  const m=w.id==='3.12'?[0,...p.flatMap(c=>[c.de,c.a]),largoDe(w)]:[p[0].de,p[0].a];
+  return m.slice(1).map((a,k)=>({w,de:m[k],a,puerta:p.some(c=>c.de===m[k])}))});
 
 /* ===== Compra y cortes de los 9 paneles juntos ===== */
 const CAPAS=2, PRECIO={rollo:40,tabla:22}, ROLLOS_COMPRADOS=2; // siempre doble plancha
@@ -324,7 +330,7 @@ function resumen(){
 /* ---- plano ---- */
 const px=p=>{let x=(E.espejo?4.30-p[0]:p[0])*100,y=p[1]*100,alto=344,ancho=430;
   for(let k=0;k<E.giro;k++){[x,y]=[alto-y,x];[ancho,alto]=[alto,ancho]}return [x,y]}; // giro en sentido horario
-const caja=()=>E.giro%2?[-32,-32,408,494]:[-32,-32,494,408];
+const caja=()=>E.giro%2?[-38,-38,420,506]:[-38,-38,506,420];
 const pts=p=>p.map(q=>px(q).map(n=>n.toFixed(1)).join()).join(' ');
 const centro=p=>{let x=0,y=0,s=0;p.forEach((a,i)=>{const b=p[(i+1)%p.length],k=a[0]*b[1]-b[0]*a[1];s+=k;x+=(a[0]+b[0])*k;y+=(a[1]+b[1])*k});return [x/(3*s),y/(3*s)]};
 let ocupado=[]; // cajas [x, y, medio ancho, medio alto] de los textos ya puestos
@@ -338,8 +344,11 @@ function cota(a,b,c,sep,tam,peso,extra='',texto='',f=.5){ // etiqueta junto al b
 function plano(){
   const P=TECHO,X=P.map(p=>contorno(p,MARCO)),r=resT,cs=centro(SALA),s=$('#plano');ocupado=[];s.setAttribute('viewBox',caja().join(' '));
   let h=`<polygon points="${pts(contorno(SALA,.025))}" fill="#f7f8f7" stroke="#4b575b" stroke-width="5" stroke-linejoin="round"/>`;
-  SALA.forEach((a,i)=>{h+=cota(a,SALA[(i+1)%5],cs,-.16,13,600,'fill="#1f2a2e"')});
-  h+=cota(SALA[0],SALA[1],cs,-.16,11,400,'fill="#5d6a6e"','Pared de listones',.2)+cota(SALA[2],SALA[3],cs,-.16,11,400,'fill="#5d6a6e"','Pared de la guitarra',.23);
+  PUERTAS.forEach(t=>{const a=enPared(t.w,t.de),b=enPared(t.w,t.a),A=px(a),B=px(b);
+    if(t.puerta)h+=`<line x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" stroke="#c89b62" stroke-width="6"/>`;
+    h+=cota(a,b,cs,-.10,10,t.puerta?700:400,'fill="#7a4f1d"',(t.puerta?'Puerta ':'')+cm(t.a-t.de))});
+  SALA.forEach((a,i)=>{h+=cota(a,SALA[(i+1)%5],cs,i===0?-.25:-.16,13,600,'fill="#1f2a2e"')});
+  h+=cota(SALA[0],SALA[1],cs,-.25,11,400,'fill="#5d6a6e"','Pared del fondo',.2)+cota(SALA[2],SALA[3],cs,-.16,11,400,'fill="#5d6a6e"','Pared de la guitarra',.23);
   P.forEach((p,i)=>{h+=`<polygon points="${pts(X[i])}" fill="#a8743f" stroke="#4a3018" stroke-width=".7"/><polygon points="${pts(p)}" fill="${color(i)}" stroke="#4a3018" stroke-width=".7"/>`;
     p.forEach((a,j)=>{const u=px(a),v=px(X[i][j]);h+=`<line x1="${u[0]}" y1="${u[1]}" x2="${v[0]}" y2="${v[1]}" stroke="#4a3018" stroke-width=".7"/>`})});
   travesanos(P).forEach(t=>{h+=`<polygon points="${pts(t.pts)}" fill="#a8743f" fill-opacity=".3" stroke="#4a3018" stroke-width=".8" stroke-dasharray="3 2"/>`});
@@ -434,7 +443,10 @@ function lugar(){
   const en=(w,d,f)=>{const l=largoDe(w),u=[(w.b[0]-w.a[0])/l,(w.b[1]-w.a[1])/l];let n=[-u[1],u[0]];if(n[0]*(1.8-w.a[0])+n[1]*(1.6-w.a[1])<0)n=[-n[0],-n[1]];return [w.a[0]+u[0]*d+n[0]*f,w.a[1]+u[1]*d+n[1]*f]};
   let h=`<polygon points="${P(SALA)}" fill="#f7f8f7" stroke="#4b575b" stroke-width="5" stroke-linejoin="round"/>`;
   PAREDES.forEach(w=>w.cosas.filter(c=>['Puerta','Listones','Ventana','Interruptor'].includes(c.t)).forEach(c=>{const a=px(en(w,c.de,0)),b=px(en(w,c.a,0)),m=px(en(w,(c.de+c.a)/2,.12));
-    h+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${{Puerta:'#c89b62',Listones:'#8a6a45',Ventana:'#8ec5e2',Interruptor:'#b3261e'}[c.t]}" stroke-width="6" ${c.t==='Listones'?'stroke-dasharray="4 2"':''}/>`+txt(m[0],m[1],c.t,{'3.44':`fill="#5d6a6e" transform="rotate(-90 ${m[0]} ${m[1]})"`,'1.48':`fill="#5d6a6e" transform="rotate(-37 ${m[0]} ${m[1]})"`}[w.id]||'fill="#5d6a6e"')}));
+    h+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${{Puerta:'#c89b62',Listones:'#8a6a45',Ventana:'#8ec5e2',Interruptor:'#b3261e'}[c.t]}" stroke-width="6" ${c.t==='Listones'?'stroke-dasharray="4 2"':''}/>`+(c.mudo?'':txt(m[0],m[1],c.t,{'3.44':`fill="#5d6a6e" transform="rotate(-90 ${m[0]} ${m[1]})"`,'1.48':`fill="#5d6a6e" transform="rotate(-37 ${m[0]} ${m[1]})"`}[w.id]||`fill="#5d6a6e"${c.t==='Listones'?' style="font-size:10px"':''}`))}));
+  PUERTAS.forEach(t=>{const v=t.w.id==='3.44',q=d=>px(enPared(t.w,d)),A=q(t.de),B=q(t.a),o=12; // medidas por fuera de la pared
+    const [a,b]=[A,B].map(p=>v?[p[0]-o,p[1]]:[p[0],p[1]+o]),e=v?[4,0]:[0,4],m=[(a[0]+b[0])/2-(v?11:0),(a[1]+b[1])/2+(v?0:12)];
+    h+=`<path d="M${a}L${b}M${a[0]-e[0]} ${a[1]-e[1]}l${2*e[0]} ${2*e[1]}M${b[0]-e[0]} ${b[1]-e[1]}l${2*e[0]} ${2*e[1]}" fill="none" stroke="${AZUL}" stroke-width="1.2"/>`+txt(m[0],m[1],cm(t.a-t.de),`font-weight="700" fill="${AZUL}"${v?` transform="rotate(-90 ${m[0]} ${m[1]})"`:''}`)});
   const mueble=(q,t,r=0)=>{const c=px([(q[0][0]+q[2][0])/2,(q[0][1]+q[2][1])/2]);return `<polygon points="${P(q)}" fill="#e4e6e3" stroke="#a9b1ae"/>`+(t?txt(c[0],c[1]+r,t,'fill="#5d6a6e"'):'')};
   h+=mueble(caja(.30,2.80,1.50,.62),'');
   const silla=[1.055,2.35],par=[[.55,3.10],[1.55,3.10]];
@@ -447,8 +459,8 @@ function lugar(){
   {const c=px(en(PAREDES[1],2.78,.10));h+=txt(c[0]-22,c[1]+12,'Guitarra','fill="#5d6a6e"')+`<line x1="${px(en(PAREDES[1],2.62,.05))[0]}" y1="${px(en(PAREDES[1],2.62,.05))[1]}" x2="${px(en(PAREDES[1],2.94,.05))[0]}" y2="${px(en(PAREDES[1],2.94,.05))[1]}" stroke="#3b4649" stroke-width="5"/>`}
   MUROS.forEach(p=>{const w=PAREDES[p.pared],d=p.centro-ANCHO_P/2,e=p.centro+ANCHO_P/2,m=px(en(w,p.centro,.26));
     h+=`<polygon points="${P([en(w,d,.03),en(w,e,.03),en(w,e,.03+FONDO),en(w,d,.03+FONDO)])}" fill="${color(+p.n.slice(1)-1)}" stroke="#4a3018" stroke-width="1.6"/><circle cx="${m[0]}" cy="${m[1]}" r="12" fill="#fff" stroke="#4a3018" stroke-width="1.2"/>`+txt(m[0],m[1],p.n,'font-weight="700"')});
-  [['2.11',[1.055,3.60]],['3.44',[-.17,1.72],-90],['3.12',[1.56,-.17]],['1.48',[3.83,.30]],['3.36',[3.35,2.28]]].forEach(([t,p,g])=>{const q=px(p);h+=txt(q[0],q[1],t,`font-weight="600" ${g?`transform="rotate(${g} ${q[0]} ${q[1]})"`:''}`)});
-  $('#lugar').setAttribute('viewBox','-30 -30 490 404');$('#lugar').innerHTML=h;
+  [['2.11',[1.055,3.60]],['3.44',[-.17,1.72],-90],['3.12',[1.56,-.41]],['1.48',[3.83,.30]],['3.36',[3.35,2.28]]].forEach(([t,p,g])=>{const q=px(p);h+=txt(q[0],q[1],t,`font-weight="600" ${g?`transform="rotate(${g} ${q[0]} ${q[1]})"`:''}`)});
+  $('#lugar').setAttribute('viewBox','-34 -30 494 424');$('#lugar').innerHTML=h;
 }
 
 /* ---- paredes de frente ---- */
@@ -457,16 +469,16 @@ function frentes(){$('#muros').innerHTML=PAREDES.map((w,i)=>{if(!w.nombre)return
   const barra=(de,a,z0,z1,at)=>`<rect x="${Math.min(X(de),X(a)).toFixed(1)}" y="${Y(z1).toFixed(1)}" width="${((a-de)*100).toFixed(1)}" height="${((z1-z0)*100).toFixed(1)}" ${at}/>`;
   let h=`<rect width="${L*100}" height="${ALTURA*100}" fill="#f7f8f7" stroke="#4b575b" stroke-width="3"/>`;
   w.cosas.forEach(c=>{const m=X((c.de+c.a)/2);h+=barra(c.de,c.a,c.base||0,c.alto,c.t==='Puerta'?'fill="#ecd9bd" stroke="#c89b62"':'fill="#e4e6e3" stroke="#a9b1ae"');
-    h+=txt(m,c.t==='Mueble'?Y(.3):c.t==='Puff'?Y(.12):Y(((c.base||0)+c.alto)/2),c.t,`fill="#5d6a6e"${c.t==='Guitarra'?` transform="rotate(-90 ${m} ${Y(1.5)})"`:''}`)});
+    if(!c.mudo)h+=txt(m,c.t==='Mueble'?Y(.3):c.t==='Puff'?Y(.12):c.t==='Interruptor'?Y(1.0):Y(((c.base||0)+c.alto)/2),c.t,`fill="#5d6a6e"${c.t==='Listones'?' style="font-size:10px"':''}${c.t==='Guitarra'?` transform="rotate(-90 ${m} ${Y(1.5)})"`:''}`)});
   const ps=MUROS.filter(p=>p.pared===i);
   ps.forEach(p=>{const x=X(p.centro),a=p.centro-ANCHO_P/2,b=p.centro+ANCHO_P/2,H=ALTO_P;
     h+=barra(a,b,p.abajo,p.abajo+H,'fill="#a8743f" stroke="#4a3018"')+barra(a+MARCO,b-MARCO,p.abajo+MARCO,p.abajo+H-MARCO,`fill="${color(+p.n.slice(1)-1)}" stroke="#4a3018" stroke-width=".7"`)
       +txt(x,Y(p.abajo+H/2)-10,p.n,'font-size="20" font-weight="700" style="font-size:20px"')+txt(x,Y(p.abajo+H/2)+12,`${cm(ANCHO_P)} × ${cm(H)}`)
       +`<path d="M${x} ${Y(p.abajo)}V${Y(0)}M${x-4} ${Y(p.abajo)+.5}h8M${x-4} ${Y(0)}h8" stroke="${AZUL}" stroke-width="1.3"/><rect x="${x-14}" y="${Y(p.abajo/2)-8}" width="28" height="16" rx="3" fill="#fff" stroke="${AZUL}" stroke-width=".8"/>`+txt(x,Y(p.abajo/2),cm(p.abajo),`font-weight="700" fill="${AZUL}"`)});
   // cadena horizontal: esquina, bordes de paneles y primer obstáculo después del último panel
-  const m=[0];ps.forEach(p=>m.push(p.centro-ANCHO_P/2,p.centro+ANCHO_P/2));const u=m[m.length-1],o=w.cosas.filter(c=>c.de>=u).sort((a,b)=>a.de-b.de)[0];if(o)m.push(o.de);m.push(L);
+  const m=[0];ps.forEach(p=>m.push(p.centro-ANCHO_P/2,p.centro+ANCHO_P/2));const u=m[m.length-1],o=w.cosas.filter(c=>c.de>=u).sort((a,b)=>a.de-b.de)[0];if(!ps.length)w.cosas.filter(c=>c.t==='Puerta').forEach(c=>m.push(c.de,c.a));else if(o)m.push(o.de);m.push(L);
   const y=ALTURA*100+14;m.forEach((d,k)=>{h+=`<path d="M${X(d)} ${y-5}v10" stroke="${AZUL}" stroke-width="1.4"/>`;if(!k)return;const a=X(m[k-1]),b=X(d);h+=`<path d="M${a} ${y}H${b}" stroke="${AZUL}"/>`+txt((a+b)/2,y+14,cm(d-m[k-1]),`font-weight="700" fill="${AZUL}"`)});
-  const esq='Esquina del escritorio';
+  const esq=w.esquina||'Esquina del escritorio';
   h+=`<text x="${X(0)}" y="${y+36}" text-anchor="${w.derecha?'end':'start'}" font-size="12" fill="#5d6a6e">${esq}</text>`;
   return `<div><h3>${w.nombre}</h3><div class="tabla"><svg viewBox="-4 -4 360 ${ALTURA*100+62}" style="max-width:520px" role="img" aria-label="${w.nombre}">${h}</svg></div></div>`}).join('');}
 function pintar(){resumen();plano();datos();lugar();frentes();piezas();rollos();madera();dibujarTablas()}

@@ -24,7 +24,8 @@ Diseño de los paneles acústicos para el techo y las paredes de un estudio-ofic
 - Usa parlantes para mezclar y producir, y audífonos para grabar.
 - El cuarto mide 2.40 m de altura. La pared de 1.48 m es una ventana de vidrio. En el tramo libre de la pared de 3.12 m, junto a la puerta, está el interruptor de la luz: ahí no va ningún panel.
 - La puerta de la pared de 3.44 m mide 76 cm en total; se supone pegada a la esquina con la de 3.12 m.
-- Estimado de las imágenes, sin confirmar: la otra puerta, listones y muebles.
+- La pared de 3.12 m tiene dos puertas. Desde la esquina con la de 3.44 m: 9 cm, puerta de 75 (entre los listones), 44 cm, puerta de 87 y 97 cm hasta la ventana.
+- Estimado de las imágenes, sin confirmar: alto de las puertas, interruptor, guitarra y muebles.
 
 ## Cómo está hecha la página
 
