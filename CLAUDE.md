@@ -4,7 +4,9 @@ Diseño de los paneles acústicos para el techo de un estudio-oficina.
 
 ## Archivos
 
-- `paneles_techo.html`: la página. Es un solo archivo, sin dependencias ni compilación; se abre con doble clic.
+- `techo_3_paneles.html`: página en la que se trabaja ahora. Solo el diseño de 3 paneles, en dos versiones: `actual` y `pareja` (todos los lados a 24 cm de las paredes).
+- `paneles_techo.html`: comparación anterior de 4 distribuciones. Se conserva como referencia.
+- Cada página es un solo archivo, sin dependencias ni compilación; se abre con doble clic. El motor está copiado en las dos.
 - `medidas_estudio.jpeg`: medidas de la sala, vista desde arriba.
 - `propuesta1.jpeg`: idea inicial de distribución. Está girada 180° respecto a la anterior; la página usa esta orientación.
 
