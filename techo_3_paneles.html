@@ -27,8 +27,8 @@ svg{display:block;width:100%;height:auto;user-select:none}
 .ctl label{display:flex;gap:8px;align-items:center;padding:3px 0}input{accent-color:var(--acento);width:17px;height:17px;margin:0}
 #avisos{margin:0;padding:0;list-style:none;color:var(--aviso);font-size:15px}
 dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-variant-numeric:tabular-nums}dd{margin:0;font-weight:600;text-align:right}
-#compra{font-size:18px;margin:22px 0 4px}#tablas{margin-bottom:14px}.rollo{margin-top:18px}.rollo h3{font-size:16px;margin:0 0 4px}.rollo .tabla svg{min-width:820px}
-details{margin-top:6px}summary{cursor:pointer;color:var(--acento)}details table{width:auto;margin-top:6px}details td,details th{padding:4px 14px}
+#compra{font-size:18px;margin:22px 0 4px}#tablas{margin-bottom:14px}.rollo{margin-top:18px}
+h3{font-size:17px;margin:18px 0 4px}.rollo h4{font-size:16px;margin:0 0 4px}.pasos{width:auto}.pasos th,.pasos td{padding:6px 14px}.pasos th:last-child,.pasos td:last-child{text-align:left}
 @media print{body{background:#fff}section{break-inside:avoid;border:0;padding:8px 0}.ctl fieldset{display:none}}
 </style>
 </head>
@@ -61,8 +61,13 @@ details{margin-top:6px}summary{cursor:pointer;color:var(--acento)}details table{
 
 <section>
   <h2>Cómo cortar los rollos</h2>
-  <p class="suave">Cada pieza lleva el nombre de su panel y su número de plancha: A1 va en el panel A. Las líneas gruesas son los cortes, y las zonas rayadas son sobrante. Las piezas pueden ir giradas, pero nunca volteadas.</p>
+  <h3>1. Piezas que tienen que salir</h3>
+  <p class="suave">Medidas en cm. A1 es la plancha 1 del panel A, como en el plano. Cada pieza se repite porque los paneles llevan doble plancha.</p>
+  <div class="tabla" id="piezas"></div>
+  <h3>2. Dónde cortar cada rollo</h3>
+  <p class="suave">Los números de arriba y de abajo son los cm que hay entre una marca y la siguiente, medidos por ese borde del rollo. Así no hace falta desenrollar los 10 m: mide cada tramo desde la marca anterior. Marca los dos bordes, une las marcas con una regla y corta. Lo rayado sobra.</p>
   <div id="rollos"></div>
+  <p>Con la primera C1, C2 y C3 ya cortadas, úsalas como molde para las segundas. El dibujo muestra las piezas vistas desde arriba; en la vista desde abajo aparecen en espejo. Si tu lana no tiene papel ni aluminio en una cara, puedes darles la vuelta sin problema.</p>
 </section>
 
 <section>
@@ -305,20 +310,46 @@ function datos(){
   $('#avisos').innerHTML=n.size?`<li>Planchas de menos de 20 cm de ancho: ${[...n].sort().join(', ')}.</li>`:'';
 }
 /* ---- rollos ---- */
+const RAYADO='<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="ray" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V7" stroke="#c3cac7" stroke-width="2"/></pattern></defs></svg>';
+const esRect=p=>p.length===4&&Math.abs(area(p)-(max(p,0)-min(p,0))*(max(p,1)-min(p,1)))<1e-4;
+const u=q=>q.map(([x,y])=>(x*100).toFixed(1)+','+(y*100).toFixed(1)).join(' ');
+function piezas(){
+  const g=[];res.col.forEach(c=>{const t=esRect(c.pz.pts),k=t?'r'+cm(c.pz.largo)+'x'+cm(c.pz.w):c.pz.nombre;let e=g.find(e=>e.k===k);
+    if(!e)g.push(e={k,t,pts:c.pz.pts,panel:c.pz.panel,n:0,nom:new Set()});e.n++;e.nom.add(c.pz.nombre)});
+  g.sort((a,b)=>b.t-a.t||a.k.localeCompare(b.k));
+  let x=24,h='';
+  for(const e of g){const p=e.pts.map(q=>[q[0]+x/100,q[1]+.24]),c=centro(p);
+    h+=`<polygon points="${u(p)}" fill="${e.t?'#d9dedb':color(e.panel)}" stroke="#1f2a2e" stroke-width="1.5"/>`;
+    p.forEach((a,i)=>{const b=p[(i+1)%p.length],l=Math.hypot(b[0]-a[0],b[1]-a[1]),m=[(a[0]+b[0])/2,(a[1]+b[1])/2];let n=[-(b[1]-a[1])/l,(b[0]-a[0])/l];
+      if(n[0]*(c[0]-m[0])+n[1]*(c[1]-m[1])>0)n=[-n[0],-n[1]];
+      h+=`<text x="${((m[0]+n[0]*.11)*100).toFixed(1)}" y="${((m[1]+n[1]*.11)*100).toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="600">${cm(l)}</text>`});
+    h+=`<text x="${c[0]*100}" y="${c[1]*100}" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="600">${e.t?'A y B':[...e.nom][0]}</text><text x="${x+(max(e.pts,0)*50)}" y="118" text-anchor="middle" font-size="14">${e.n} piezas</text>`;
+    x+=max(e.pts,0)*100+52}
+  $('#piezas').innerHTML=RAYADO+`<svg viewBox="0 0 ${x-28} 126" style="min-width:720px" role="img" aria-label="Piezas de lana con sus medidas">${h}</svg>`;
+}
 function rollos(){
-  const r=res;
-  let h='<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="ray" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V7" stroke="#c3cac7" stroke-width="2"/></pattern></defs></svg>';
-  for(let k=0;k<r.n;k++){const cs=r.cortes.filter(c=>c.rollo===k),ps=r.col.filter(c=>c.rollo===k),u=q=>q.map(([x,y])=>(x*100).toFixed(1)+','+(y*100).toFixed(1)).join(' ');
+  const r=res;let h='';
+  for(let k=0;k<r.n;k++){const cs=r.cortes.filter(c=>c.rollo===k),ps=r.col.filter(c=>c.rollo===k),rectos=ps.every(c=>esRect(c.pts)),fin=r.usado[k];
     let s=`<rect width="1000" height="60" fill="url(#ray)" stroke="#8b9693" stroke-width="1"/>`;
     ps.forEach(c=>{s+=`<polygon points="${u(c.pts)}" fill="${color(c.pz.panel)}"/>`});
     cs.forEach(c=>{s+=`<line x1="${c.a[0]*100}" y1="${c.a[1]*100}" x2="${c.b[0]*100}" y2="${c.b[1]*100}" stroke="#1f2a2e" stroke-width="2"/>`});
-    ps.forEach(c=>{const q=centro(c.pts),gr=area(c.pts)>.12;s+=`<text x="${q[0]*100}" y="${q[1]*100}" text-anchor="middle" dominant-baseline="central" font-size="${gr?14:9}" font-weight="600">${c.pz.nombre}</text>`});
-    for(let m=0;m<=10;m++)s+=`<path d="M${m*100} 60v5" stroke="#5d6a6e"/><text x="${m*100}" y="76" text-anchor="${m?m===10?'end':'middle':'start'}" font-size="11" fill="#5d6a6e">${m} m</text>`;
-    h+=`<div class="rollo"><h3>Rollo ${k+1}: ${cs.length} ${cs.length===1?'corte':'cortes'}, quedan ${f2(LARGO-r.usado[k])} m sin usar al final</h3><div class="tabla"><svg viewBox="-2 -2 1004 82" role="img" aria-label="Plan de corte del rollo ${k+1}">${s}</svg></div>
-    <details><summary>Dónde marcar cada corte</summary><p class="suave">Distancias en cm desde el inicio del rollo, medidas a lo largo. Borde 1 es el de arriba en el dibujo y borde 2 el de abajo. Une los dos puntos con una regla.</p><div class="tabla"><table><thead><tr><th title="Número del corte, en orden desde el inicio del rollo.">Corte</th><th title="Dónde empieza el corte: distancia desde el inicio del rollo y borde en el que se marca.">Primer punto</th><th title="Dónde termina el corte: distancia desde el inicio del rollo y borde en el que se marca.">Segundo punto</th></tr></thead><tbody>${cs.map((c,i)=>`<tr><td>${i+1}</td><td>${punto(c.a)}</td><td>${punto(c.b)}</td></tr>`).join('')}</tbody></table></div></details></div>`}
+    ps.forEach(c=>{const q=centro(c.pts);s+=`<text x="${q[0]*100}" y="${q[1]*100}" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="600">${c.pz.nombre}</text>`});
+    // tramos entre marcas, por el borde de arriba y por el de abajo
+    for(const [borde,y,ty] of (rectos?[[0,-6,-12]]:[[0,-6,-12],[ANCHO,66,80]])){
+      const m=[0];cs.flatMap(c=>[c.a,c.b]).filter(q=>Math.abs(q[1]-borde)<2e-3).map(q=>q[0]).sort((a,b)=>a-b).forEach(x=>{if(x-m[m.length-1]>.005)m.push(x)});
+      m.forEach((x,i)=>{s+=`<path d="M${x*100} ${y-4}v8" stroke="${AZUL}" stroke-width="1.5"/>`;if(!i)return;const a=m[i-1];
+        s+=`<path d="M${a*100} ${y}H${x*100}" stroke="${AZUL}" stroke-width="1"/><text x="${(a+x)*50}" y="${ty}" text-anchor="middle" font-size="13" font-weight="700" fill="${AZUL}">${cm(x-a)}</text>`})}
+    if(LARGO-fin>.6)s+=`<text x="${(fin+LARGO)*50}" y="34" text-anchor="middle" font-size="13" fill="#1f2a2e" stroke="#fff" stroke-width="4" paint-order="stroke">sobran ${cm(LARGO-fin)}</text>`;
+    if(!rectos)cs.forEach((c,i)=>{const f=c.largo<.4?.6:c.b[1]<ANCHO-2e-3?.33:.62,x=(c.a[0]+(c.b[0]-c.a[0])*f)*100,y=(c.a[1]+(c.b[1]-c.a[1])*f)*100;s+=`<circle cx="${x}" cy="${y}" r="7.5" fill="#1f2a2e"/><text x="${x}" y="${y+3.6}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">${i+1}</text>`});
+    h+=`<div class="rollo"><h4>Rollo ${k+1}: ${rectos?`${ps.length} piezas de ${cm(ps[0].pz.largo)} cm, todas con corte recto`:`piezas del panel ${[...new Set(ps.map(c=>String.fromCharCode(65+c.pz.panel)))].join(' y ')}, ${cs.length} cortes`}</h4><div class="tabla"><svg viewBox="-12 -24 1024 ${rectos?88:110}" style="min-width:820px" role="img" aria-label="Plan de corte del rollo ${k+1}">${s}</svg></div>`;
+    if(rectos)h+=`<p>Para comprobar, los cortes quedan a ${cs.map(c=>cm(c.a[0])).join(', ')} cm del inicio del rollo.</p>`;
+    else h+=`<div class="tabla"><table class="pasos"><thead><tr><th title="Número que aparece sobre la línea de corte en el dibujo. Hazlos en este orden.">Corte</th><th title="Distancia desde el inicio del rollo hasta la marca, medida por el borde de arriba.">Borde de arriba, desde el inicio</th><th title="Distancia desde el inicio del rollo hasta la marca, medida por el borde de abajo.">Borde de abajo, desde el inicio</th><th title="Qué tipo de corte es y dónde termina.">Cómo se corta</th></tr></thead><tbody>${cs.map((c,i)=>{
+        const ar=c.a[1]<2e-3,ab=c.b[1]>ANCHO-2e-3,recto=Math.abs(c.a[0]-c.b[0])<.005;
+        const como=ar&&ab?(recto?'Recto, de borde a borde':'En diagonal, de borde a borde'):ar?`En diagonal desde arriba; termina al llegar al corte ${i}, a ${cm(c.b[1])} cm del borde de arriba`:`Recto desde abajo, solo ${cm(ANCHO-c.a[1])} cm, hasta el corte ${i}`;
+        return `<tr><td>${i+1}</td><td>${ar?cm(c.a[0])+' cm':'—'}</td><td>${ab?cm(c.b[0])+' cm':'—'}</td><td>${como}</td></tr>`}).join('')}</tbody></table></div>`;
+    h+='</div>'}
   $('#rollos').innerHTML=h;
 }
-const punto=p=>{const v=cm(p[1]);return `${cm(p[0])} cm, ${v<=0?'borde 1':v>=60?'borde 2':'a '+v+' cm del borde 1'}`};
 function madera(){
   const P=PANELES;
   $('#madera tbody').innerHTML=P.map((p,i)=>`<tr><td>${String.fromCharCode(65+i)}</td><td>${lados(p).map(c1).join(' · ')} cm</td><td>${lados(contorno(p,MARCO)).map(c1).join(' · ')} cm</td><td>${f2(metrosMarco(p))} m</td></tr>`).join('')
@@ -332,7 +363,7 @@ function dibujarTablas(){
       +t.pz.map(q=>`<rect x="${q.ini*e}" y="${y}" width="${q.l*e}" height="27" fill="${color(q.panel)}" stroke="#1f2a2e" stroke-width="1.2"/><text x="${(q.ini+q.l/2)*e}" y="${y+18}" text-anchor="middle" font-size="13" font-weight="600">${q.trav?'Travesaño ':''}${String.fromCharCode(65+q.panel)}: ${c1(q.l)}</text>`).join('')
       +`<text x="${TABLA*e-6}" y="${y+18}" text-anchor="end" font-size="12" fill="#1f2a2e" stroke="#fff" stroke-width="4" paint-order="stroke">sobran ${cm(TABLA-t.usado)}</text>`}).join('')+'</svg>';
 }
-function pintar(){tabla();plano();datos();rollos();madera();dibujarTablas()}
+function pintar(){tabla();plano();datos();piezas();rollos();madera();dibujarTablas()}
 
 /* ---- interacción ---- */
 document.querySelectorAll('[name=vista]').forEach(i=>{i.checked=(i.value==='1')===E.espejo;i.onchange=()=>{E.espejo=i.value==='1';plano()}});
