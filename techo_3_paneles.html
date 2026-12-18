@@ -47,7 +47,7 @@ details{margin-top:6px}summary{cursor:pointer;color:var(--acento)}details table{
 
 <section>
   <h2 id="titulo"></h2>
-  <p class="suave">Las medidas negras son exteriores, en metros, con la madera incluida. En rojo, el espacio libre entre un marco y otro; en azul, entre el marco y la pared. La madera está dibujada a escala, con sus 2 cm de grosor.</p>
+  <p class="suave">Las medidas negras son exteriores, en metros, con la madera incluida. En rojo, el espacio libre entre un marco y otro; en azul, entre el marco y la pared. La madera está dibujada a escala, con sus 1.9 cm de grosor.</p>
   <div class="cols">
     <svg id="plano" role="img" aria-label="Plano del techo a escala"></svg>
     <div class="ctl">
@@ -70,7 +70,7 @@ details{margin-top:6px}summary{cursor:pointer;color:var(--acento)}details table{
 
 <section>
   <h2>Madera para los marcos</h2>
-  <p class="suave">Madera de 2 cm de grosor con esquinas a inglete. Corta cada lado a su largo exterior. Son metros netos: no incluyen desperdicio ni travesaños de refuerzo.</p>
+  <p class="suave">Madera de 1.9 cm de grosor con esquinas a inglete. Corta cada lado a su largo exterior. Son metros netos: no incluyen desperdicio ni travesaños de refuerzo.</p>
   <div class="tabla"><table id="madera"><thead><tr><th title="Letra del panel en el plano.">Panel</th><th title="Medida de cada lado de la lana, que es también el hueco interior del marco.">Lana, lado por lado</th><th title="Largo al que se corta cada madera, medido por fuera, de punta a punta.">Madera, largo exterior</th><th title="Suma de los lados del marco de ese panel.">Total de madera</th></tr></thead><tbody></tbody></table></div>
 </section>
 
@@ -86,7 +86,7 @@ details{margin-top:6px}summary{cursor:pointer;color:var(--acento)}details table{
 /* ===== Motor: geometría, planchas de lana y acomodo en rollos. Unidades: metros ===== */
 const ANCHO = 0.6, LARGO = 10, NM = 120;
 const SALA = [[0,0],[3.12,0],[4.30,0.892],[2.11,3.44],[0,3.44]];
-const MARCO = 0.02; // grosor de la madera
+const MARCO = 0.019; // grosor de la madera
 /* Desplaza el contorno d metros hacia afuera (o hacia adentro si d < 0), con esquinas a inglete */
 function contorno(p,d){
   const n=p.length;let s=0;p.forEach((a,i)=>{const b=p[(i+1)%n];s+=a[0]*b[1]-b[0]*a[1]});s=Math.sign(s);
@@ -104,14 +104,14 @@ function recortar(p,f){ // Sutherland-Hodgman: conserva f(punto) >= 0
   return o}
 function limpiar(p){const o=[];for(const q of p){const u=o[o.length-1];if(!u||Math.hypot(u[0]-q[0],u[1]-q[1])>1e-4)o.push(q)}
   if(o.length>1&&Math.hypot(o[0][0]-o[o.length-1][0],o[0][1]-o[o.length-1][1])<1e-4)o.pop();return o}
-const BORDE = 0.24; // espacio parejo entre marco y pared
+const BORDE = 0.26; // espacio parejo entre la lana y la pared; con el marco quedan 24 cm libres
 const VERSIONES = [
   { id:'actual', nombre:'Actual', nota:'La de 3 paneles tal como estaba. El panel C queda más lejos de las paredes.', paneles:[
     rect(0.26,0.27,1.80,1.39), rect(0.26,1.78,1.80,1.39),
     [[2.18,0.27],[2.962,0.27],[3.82,0.919],[2.18,2.826]] ]},
   { id:'pareja', nombre:'Emparejada', nota:'Los lados de los 3 paneles quedan a 24 cm de las paredes. El panel C crece.', paneles:[
     rect(0.26,0.26,1.80,1.40), rect(0.26,1.78,1.80,1.40),
-    limpiar(recortar(contorno(SALA,-(BORDE+MARCO)),c=>c[0]-2.18)) ]},
+    limpiar(recortar(contorno(SALA,-BORDE),c=>c[0]-2.18)) ]},
 ];
 const min=(p,k)=>Math.min(...p.map(q=>q[k])), max=(p,k)=>Math.max(...p.map(q=>q[k]));
 
@@ -233,7 +233,7 @@ function calcular(paneles,capas,rapido){
 </script>
 <script>
 const $=s=>document.querySelector(s),ROJO='#b3261e',AZUL='#1d4f91';
-const f2=x=>x.toFixed(2),cm=x=>Math.round(x*100);
+const f2=x=>x.toFixed(2),cm=x=>Math.round(x*100),c1=x=>(x*100).toFixed(1);
 const CAPAS=2; // siempre doble plancha
 const E={sel:'pareja',espejo:true,giro:2,juntas:true};
 const res={};
@@ -294,7 +294,7 @@ function datos(){
   $('#titulo').textContent=v.nombre;
   $('#datos').innerHTML=espacios(v.paneles).map(e=>`<dt>Espacio entre ${L(e.i)} y ${L(e.j)}</dt><dd>${cm(e.g)} cm</dd>`).join('')
     +espaciosPared(v.paneles).map(e=>`<dt>${e.esquina?'Esquina de '+L(e.i):'Panel '+L(e.i)} a pared de ${f2(lados(SALA)[e.w])}</dt><dd>${cm(e.g)} cm</dd>`).join('')
-    +`<dt>Grosor de la madera</dt><dd>${cm(MARCO)} cm</dd><dt>Lana que se usa</dt><dd>${f2(r.areaLana)} m²</dd><dt>Rollos</dt><dd>${r.n}</dd>`;
+    +`<dt>Grosor de la madera</dt><dd>${(MARCO*100).toFixed(1)} cm</dd><dt>Lana que se usa</dt><dd>${f2(r.areaLana)} m²</dd><dt>Rollos</dt><dd>${r.n}</dd>`;
   const n=new Set(r.col.filter(c=>c.pz.w<.2).map(c=>c.pz.nombre));
   $('#avisos').innerHTML=n.size?`<li>Planchas de menos de 20 cm de ancho: ${[...n].sort().join(', ')}.</li>`:'';
 }
@@ -315,7 +315,7 @@ function rollos(){
 const punto=p=>{const v=cm(p[1]);return `${cm(p[0])} cm, ${v<=0?'borde 1':v>=60?'borde 2':'a '+v+' cm del borde 1'}`};
 function madera(){
   const P=ver().paneles;
-  $('#madera tbody').innerHTML=P.map((p,i)=>`<tr><td>${String.fromCharCode(65+i)}</td><td>${lados(p).map(f2).join(' · ')} m</td><td>${lados(contorno(p,MARCO)).map(f2).join(' · ')} m</td><td>${f2(metrosMarco(p))} m</td></tr>`).join('')
+  $('#madera tbody').innerHTML=P.map((p,i)=>`<tr><td>${String.fromCharCode(65+i)}</td><td>${lados(p).map(c1).join(' · ')} cm</td><td>${lados(contorno(p,MARCO)).map(c1).join(' · ')} cm</td><td>${f2(metrosMarco(p))} m</td></tr>`).join('')
     +`<tr><td><strong>Total</strong></td><td></td><td></td><td><strong>${f2(P.reduce((s,p)=>s+metrosMarco(p),0))} m</strong></td></tr>`;
 }
 function pintar(){tabla();plano();datos();rollos();madera()}
