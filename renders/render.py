@@ -149,7 +149,7 @@ def panel(nombre, marco, lana, z0, z1, matriz=None):
     prisma(nombre, lana, min(z0, a), max(z0, a), tela, .003, matriz); n = len(marco)
     for q in range(n): prisma(nombre + ' marco', [marco[q], marco[(q + 1) % n], lana[(q + 1) % n], lana[q]], min(z0, z1), max(z0, z1), pino_p, .0015, matriz)
 pino_p = con_ruido(mat('pino_p', (.6, .4, .2), .55), (.46, .28, .13), (.62, .42, .23), (9, 9, 9), .08)
-zt = H - .04  # cuelgan 4 cm: entran los travesaños
+zt = H - .10  # cuelgan a 10 cm del techo
 for q, p in enumerate(G['techo']): panel(f'P{q+1}', p['marco'], p['lana'], zt, zt - G['FONDO'])
 for p in G['trav']: prisma('travesaño', p, zt, zt + .019, pino)
 an, al, mc = G['ANCHO_P'] / 2, G['ALTO_P'] / 2, G['MARCO']; rect = lambda a, b: [(-a, -b), (a, -b), (a, b), (-a, b)]

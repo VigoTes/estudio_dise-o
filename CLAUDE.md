@@ -18,7 +18,7 @@ Diseño de los paneles acústicos para el techo y las paredes de un estudio-ofic
 - Rollos de lana de vidrio de 10 × 0.60 m y 5 cm de grosor. Cada panel lleva siempre doble plancha (10 cm); no ofrecer la opción de una sola.
 - Hay 2 rollos comprados y se pueden comprar más.
 - Los marcos son de tablas de 19 × 90 × 3200 mm (1.9 cm de grosor) y van por fuera de la lana. P1 y P2 llevan además un travesaño cada uno, por detrás. Para los 9 paneles hacen falta 5 rollos y 17 tablas.
-- El techo es plano, sin lámparas ni vigas.
+- El techo es plano, sin lámparas ni vigas. Los paneles del techo van colgados a 10 cm, no pegados.
 - Prioridad: pocos cortes, porque la lana suelta fibras irritantes. Después, cubrir casi todo el techo.
 - Uso del estudio: mezclar, grabar, tocar guitarra y llamadas.
 - Precios: S/ 40 por rollo y S/ 22 por tabla.
