@@ -16,7 +16,7 @@ section{background:var(--hoja);border:1px solid var(--linea);border-radius:8px;p
 .tabla{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 th,td{padding:9px 12px;text-align:right;border-bottom:1px solid var(--linea);white-space:nowrap}
-th{font-weight:600;font-size:14px;color:var(--suave)}th:first-child,td:first-child{text-align:left}
+th[title]{cursor:help;text-decoration:underline dotted;text-underline-offset:4px}th{font-weight:600;font-size:14px;color:var(--suave)}th:first-child,td:first-child{text-align:left}
 #comp th,#comp td{padding:9px 8px}#comp tbody tr{cursor:pointer}#comp tbody tr:hover{background:#f3f7f6}
 #comp tr.sel{background:#e2efed}#comp tr.sel td:first-child{box-shadow:inset 4px 0 var(--acento)}
 #comp button{all:unset;cursor:pointer;font-weight:600}#comp button:focus-visible{outline:2px solid var(--acento);outline-offset:3px;border-radius:2px}
@@ -40,7 +40,7 @@ details{margin-top:6px}summary{cursor:pointer;color:var(--acento)}details table{
 
 <section>
   <h2>Comparación</h2>
-  <div class="tabla"><table id="comp"><thead><tr><th>Distribución</th><th>Panel con marco</th><th>Techo cubierto</th><th>Planchas</th><th>Cortes</th><th>En ángulo</th><th>Metros de corte</th><th>Rollos</th><th>Lana sobrante</th><th>Madera</th></tr></thead><tbody></tbody></table></div>
+  <div class="tabla"><table id="comp"><thead><tr><th title="Forma de repartir los paneles en el techo. Haz clic en una fila para ver su plano y su plan de corte.">Distribución</th><th title="Superficie total de los paneles, contando la madera del marco.">Panel con marco</th><th title="Parte del techo que ocupan los paneles con su marco. El techo completo mide unos 11.5 m².">Techo cubierto</th><th title="Cantidad de piezas de lana que hay que cortar, sumando todas las capas.">Planchas</th><th title="Cantidad de pasadas de cuchillo. Si dos piezas comparten un borde en el rollo, se cuenta un solo corte.">Cortes</th><th title="Cuántos de esos cortes son inclinados. Son más difíciles que los rectos.">En ángulo</th><th title="Largo de todos los cortes sumados. Cuantos menos metros, menos fibras se sueltan.">Metros de corte</th><th title="Rollos de lana de 10 × 0.60 m que se necesitan en total, contando los 2 que ya tienes.">Rollos</th><th title="Lana de esos rollos que no se usa: los retazos más lo que queda sin cortar.">Lana sobrante</th><th title="Metros de madera para todos los marcos. No incluye desperdicio ni travesaños de refuerzo.">Madera</th></tr></thead><tbody></tbody></table></div>
 </section>
 
 <section>
@@ -71,7 +71,7 @@ details{margin-top:6px}summary{cursor:pointer;color:var(--acento)}details table{
 <section>
   <h2>Madera para los marcos</h2>
   <p class="suave">Madera de 2 cm de grosor con esquinas a inglete. Corta cada lado a su largo exterior. Son metros netos: no incluyen desperdicio ni travesaños de refuerzo.</p>
-  <div class="tabla"><table id="madera"><thead><tr><th>Panel</th><th>Lana, lado por lado</th><th>Madera, largo exterior</th><th>Total de madera</th></tr></thead><tbody></tbody></table></div>
+  <div class="tabla"><table id="madera"><thead><tr><th title="Letra del panel en el plano.">Panel</th><th title="Medida de cada lado de la lana, que es también el hueco interior del marco.">Lana, lado por lado</th><th title="Largo al que se corta cada madera, medido por fuera, de punta a punta.">Madera, largo exterior</th><th title="Suma de los lados del marco de ese panel.">Total de madera</th></tr></thead><tbody></tbody></table></div>
 </section>
 
 <section>
@@ -289,7 +289,7 @@ function rollos(){
     ps.forEach(c=>{const q=centro(c.pts),gr=area(c.pts)>.12;s+=`<text x="${q[0]*100}" y="${q[1]*100}" text-anchor="middle" dominant-baseline="central" font-size="${gr?14:9}" font-weight="600">${c.pz.nombre}</text>`});
     for(let m=0;m<=10;m++)s+=`<path d="M${m*100} 60v5" stroke="#5d6a6e"/><text x="${m*100}" y="76" text-anchor="${m?m===10?'end':'middle':'start'}" font-size="11" fill="#5d6a6e">${m} m</text>`;
     h+=`<div class="rollo"><h3>Rollo ${k+1}: ${cs.length} ${cs.length===1?'corte':'cortes'}, quedan ${f2(LARGO-r.usado[k])} m sin usar al final</h3><div class="tabla"><svg viewBox="-2 -2 1004 82" role="img" aria-label="Plan de corte del rollo ${k+1}">${s}</svg></div>
-    <details><summary>Dónde marcar cada corte</summary><p class="suave">Distancias en cm desde el inicio del rollo, medidas a lo largo. Borde 1 es el de arriba en el dibujo y borde 2 el de abajo. Une los dos puntos con una regla.</p><div class="tabla"><table><thead><tr><th>Corte</th><th>Primer punto</th><th>Segundo punto</th></tr></thead><tbody>${cs.map((c,i)=>`<tr><td>${i+1}</td><td>${punto(c.a)}</td><td>${punto(c.b)}</td></tr>`).join('')}</tbody></table></div></details></div>`}
+    <details><summary>Dónde marcar cada corte</summary><p class="suave">Distancias en cm desde el inicio del rollo, medidas a lo largo. Borde 1 es el de arriba en el dibujo y borde 2 el de abajo. Une los dos puntos con una regla.</p><div class="tabla"><table><thead><tr><th title="Número del corte, en orden desde el inicio del rollo.">Corte</th><th title="Dónde empieza el corte: distancia desde el inicio del rollo y borde en el que se marca.">Primer punto</th><th title="Dónde termina el corte: distancia desde el inicio del rollo y borde en el que se marca.">Segundo punto</th></tr></thead><tbody>${cs.map((c,i)=>`<tr><td>${i+1}</td><td>${punto(c.a)}</td><td>${punto(c.b)}</td></tr>`).join('')}</tbody></table></div></details></div>`}
   $('#rollos').innerHTML=h;
 }
 const punto=p=>{const v=cm(p[1]);return `${cm(p[0])} cm, ${v<=0?'borde 1':v>=60?'borde 2':'a '+v+' cm del borde 1'}`};
