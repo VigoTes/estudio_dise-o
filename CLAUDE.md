@@ -18,7 +18,7 @@ Diseño de los paneles acústicos para el techo y las paredes de un estudio-ofic
 - Rollos de lana de vidrio de 10 × 0.60 m y 5 cm de grosor. Cada panel lleva siempre doble plancha (10 cm); no ofrecer la opción de una sola.
 - Hay 2 rollos comprados y se pueden comprar más.
 - Los marcos son de tablas de 19 × 90 × 3200 mm (1.9 cm de grosor) y van por fuera de la lana. P1 y P2 llevan además un travesaño cada uno, por detrás. Para los 9 paneles hacen falta 5 rollos y 17 tablas.
-- El techo es de concreto, plano, sin lámparas ni vigas. Los paneles del techo van colgados a 10 cm, no pegados.
+- El techo es de concreto, plano, sin vigas. Tiene un foco más o menos en el centro del cuarto; falta medir su posición exacta. Los paneles del techo van colgados a 10 cm, no pegados.
 - Prioridad: pocos cortes, porque la lana suelta fibras irritantes. Después, cubrir casi todo el techo.
 - Uso del estudio: mezclar, grabar, tocar guitarra y llamadas.
 - Precios: S/ 40 por rollo y S/ 22 por tabla.
@@ -37,7 +37,7 @@ Diseño de los paneles acústicos para el techo y las paredes de un estudio-ofic
 - La lana sobresale 1 cm por detrás del marco. No hay que apretarla, porque empuja la tela y hace panza.
 - Colgado del techo: 4 puntos por panel, con tacos metálicos de expansión para concreto y cadena o cable de acero. Peso estimado por panel: 10 a 17 kg, sin confirmar.
 - El borde de abajo de los paneles del techo queda a 2.21 m del piso.
-- Pendiente de definir: la iluminación, porque los paneles cubren el 70 % del techo. Tampoco están en el presupuesto la tela, las grapas, el barniz, las fijaciones ni la cortina.
+- Pendiente de definir: la iluminación, porque los paneles cubren el 70 % del techo. Propuesto, sin confirmar: bajar el foco con cable por el cruce de los espacios entre P1, P2 y P3, a 2.12 m de la pared de 3.44 y 1.72 m de la de 3.12. Tampoco están en el presupuesto la tela, las grapas, el barniz, las fijaciones ni la cortina.
 
 ## Cómo rehacer los renders
 
