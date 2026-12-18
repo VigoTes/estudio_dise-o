@@ -1,14 +1,14 @@
-# Paneles acústicos del techo
+# Paneles acústicos del estudio
 
-Diseño de los paneles acústicos para el techo de un estudio-oficina.
+Diseño de los paneles acústicos para el techo y las paredes de un estudio-oficina.
 
 ## Archivos
 
-- `techo_3_paneles.html`: página en la que se trabaja ahora. Es el diseño elegido por el usuario: 3 paneles con todos los lados a 24 cm de las paredes. Los contornos están en `PANELES`.
-- `paneles_pared.html`: 6 paneles de pared verticales, 3 en la de 3.44 y 3 en la de 3.36, con ubicación, cortes y costos. El usuario no quiere panel en la pared del escritorio. Usa los sobrantes del techo (3 m del rollo 3 y las tablas 5 y 6): si cambia el diseño del techo, revisar sus constantes `TECHO`, `LANAS` y `MADERAS`.
+- `paneles_estudio.html`: la única página. Reúne los 9 paneles, la compra y los cortes de lana y madera en un solo cálculo. Es un solo archivo, sin dependencias ni compilación; se abre con doble clic.
+  - P1 a P3, techo: diseño elegido por el usuario, a 24 cm de las paredes. Contornos en `TECHO`.
+  - P4 a P6, pared de 3.44, y P7 a P9, pared de 3.36: verticales e iguales, en `MUROS`. El usuario no quiere panel en la pared del escritorio.
+- Las páginas anteriores (`paneles_techo.html`, `techo_3_paneles.html` y `paneles_pared.html`) están en el historial de git, en el commit `0573d76`.
 - `guia.jpeg`: cómo planea amoblar el cuarto, mirando hacia el escritorio (pared de 2.11 m).
-- `paneles_techo.html`: comparación anterior de 4 distribuciones. Se conserva como referencia.
-- Cada página es un solo archivo, sin dependencias ni compilación; se abre con doble clic. El motor está copiado en las dos.
 - `medidas_estudio.jpeg`: medidas de la sala. Está vista desde abajo, mirando al techo (el mástil de la guitarra apunta hacia él), igual que `propuesta1.jpeg`.
 - `propuesta1.jpeg`: idea inicial de distribución. Está girada 180° respecto a la anterior; la página usa esta orientación.
 
@@ -16,7 +16,7 @@ Diseño de los paneles acústicos para el techo de un estudio-oficina.
 
 - Rollos de lana de vidrio de 10 × 0.60 m y 5 cm de grosor. Cada panel lleva siempre doble plancha (10 cm); no ofrecer la opción de una sola.
 - Hay 2 rollos comprados y se pueden comprar más.
-- Los marcos son de tablas de 19 × 90 × 3200 mm (1.9 cm de grosor) y van por fuera de la lana. Los paneles A y B llevan además un travesaño cada uno, por detrás; en total son 9 tablas.
+- Los marcos son de tablas de 19 × 90 × 3200 mm (1.9 cm de grosor) y van por fuera de la lana. P1 y P2 llevan además un travesaño cada uno, por detrás. Para los 9 paneles hacen falta 5 rollos y 17 tablas.
 - El techo es plano, sin lámparas ni vigas.
 - Prioridad: pocos cortes, porque la lana suelta fibras irritantes. Después, cubrir casi todo el techo.
 - Uso del estudio: mezclar, grabar, tocar guitarra y llamadas.
@@ -30,8 +30,9 @@ Diseño de los paneles acústicos para el techo de un estudio-oficina.
 
 - El primer `<script>` (`id="motor"`) calcula y no toca el DOM, así que se puede probar con Node. El segundo dibuja.
 - Unidades del motor: metros. Origen en la esquina superior izquierda del plano.
-- `VERSIONES[].paneles` (o `PANELES` en la página de 3 paneles) guarda el contorno de la **lana**. `contorno(p, MARCO)` da el contorno exterior, con la madera.
+- `TECHO` guarda el contorno de la **lana**. `contorno(p, MARCO)` da el contorno exterior, con la madera.
 - En la propuesta original, las medidas de la imagen son exteriores: la lana se obtiene restando el marco.
+- `calcular()` elige cómo dividir los paneles del techo; `unirLana()` y `unirMadera()` reparten las piezas de los 9 paneles en rollos y tablas.
 - Para ahorrar cortes, un lado de la lana debe ser múltiplo de 60 cm.
 - El plano muestra medidas exteriores el espacio libre entre marcos (`espacios()`, en rojo) y entre marco y pared (`espaciosPared()`, en azul).
 - Las piezas se pueden girar 180° en el rollo, pero no voltear.
