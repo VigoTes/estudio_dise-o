@@ -5,6 +5,8 @@ Diseño de los paneles acústicos para el techo de un estudio-oficina.
 ## Archivos
 
 - `techo_3_paneles.html`: página en la que se trabaja ahora. Es el diseño elegido por el usuario: 3 paneles con todos los lados a 24 cm de las paredes. Los contornos están en `PANELES`.
+- `paneles_pared.html`: 5 paneles de pared, con ubicación, cortes y costos. Usa los sobrantes del techo (3 m del rollo 3 y las tablas 5 y 6): si cambia el diseño del techo, revisar sus constantes `TECHO`, `LANAS` y `MADERAS`.
+- `guia.jpeg`: cómo planea amoblar el cuarto, mirando hacia el escritorio (pared de 2.11 m).
 - `paneles_techo.html`: comparación anterior de 4 distribuciones. Se conserva como referencia.
 - Cada página es un solo archivo, sin dependencias ni compilación; se abre con doble clic. El motor está copiado en las dos.
 - `medidas_estudio.jpeg`: medidas de la sala. Está vista desde abajo, mirando al techo (el mástil de la guitarra apunta hacia él), igual que `propuesta1.jpeg`.
@@ -17,6 +19,9 @@ Diseño de los paneles acústicos para el techo de un estudio-oficina.
 - Los marcos son de tablas de 19 × 90 × 3200 mm (1.9 cm de grosor) y van por fuera de la lana. Los paneles A y B llevan además un travesaño cada uno, por detrás; en total son 9 tablas.
 - El techo es plano, sin lámparas ni vigas.
 - Prioridad: pocos cortes, porque la lana suelta fibras irritantes. Después, cubrir casi todo el techo.
+- Uso del estudio: mezclar, grabar, tocar guitarra y llamadas.
+- Precios: S/ 40 por rollo y S/ 22 por tabla.
+- Sin confirmar: altura del cuarto (supuesta 2.40 m), qué hay en la pared de 1.48 m y las medidas de puertas y listones.
 
 ## Cómo está hecha la página
 

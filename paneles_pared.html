@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paneles acústicos de las paredes</title>
+<style>
+:root{color-scheme:light;--fondo:#f3f4f2;--hoja:#fff;--tinta:#1f2a2e;--suave:#5d6a6e;--linea:#d5dad8;--acento:#0b6b63;--aviso:#9a3b12;
+--p0:#e3b04b;--p1:#7fb3a6;--p2:#d98868;--p3:#8fa5cf;--p4:#b79ac2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--tinta);font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+main{max-width:1240px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:28px;line-height:1.2;margin:0 0 6px}h2{font-size:20px;margin:0 0 4px}
+p{margin:0 0 12px;max-width:75ch}.suave{color:var(--suave)}
+section{background:var(--hoja);border:1px solid var(--linea);border-radius:8px;padding:18px;margin-top:18px}
+button.b{font:inherit;margin-top:8px;padding:7px 14px;border:1px solid var(--acento);color:var(--acento);background:#fff;border-radius:6px;cursor:pointer}button.b:hover{background:#e2efed}
+#plano{max-height:760px}
+.tabla{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:9px 12px;text-align:right;border-bottom:1px solid var(--linea);white-space:nowrap}
+th[title]{cursor:help;text-decoration:underline dotted;text-underline-offset:4px}th{font-weight:600;font-size:14px;color:var(--suave)}th:first-child,td:first-child{text-align:left}
+#comp th,#comp td{padding:9px 8px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start}
+@media(max-width:900px){.cols{grid-template-columns:1fr}}
+svg{display:block;width:100%;height:auto;user-select:none}
+.ctl{display:grid;gap:14px}.ctl fieldset{border:0;padding:0;margin:0}.ctl legend{font-weight:600;padding:0;margin-bottom:4px}
+.ctl label{display:flex;gap:8px;align-items:center;padding:3px 0}input{accent-color:var(--acento);width:17px;height:17px;margin:0}
+#avisos{margin:0;padding:0;list-style:none;color:var(--aviso);font-size:15px}
+dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-variant-numeric:tabular-nums}dd{margin:0;font-weight:600;text-align:right}
+#compra{font-size:18px;margin:22px 0 4px}#tablas{margin-bottom:14px}.rollo{margin-top:18px}
+h3{font-size:17px;margin:18px 0 4px}.rollo h4{font-size:16px;margin:0 0 4px}.pasos{width:auto}.pasos th,.pasos td{padding:6px 14px}.pasos th:last-child,.pasos td:last-child{text-align:left}
+@media print{body{background:#fff}section{break-inside:avoid;border:0;padding:8px 0}.ctl fieldset{display:none}}
+#lugar{max-height:680px}.muros{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:26px;margin-top:14px}.muros>div,.cols>*{min-width:0}.muros h3{margin:0 0 6px}.guia{margin:0;padding:0;list-style:none}.guia li{margin-bottom:10px}
+</style>
+</head>
+<body>
+<main>
+<h1>Paneles acústicos de las paredes</h1>
+<p class="suave">Cinco paneles iguales que acompañan a los 3 del techo: dónde van, cómo se cortan y cuánto cuestan.</p>
+
+<section>
+  <h2>Resumen</h2>
+  <div class="tabla"><table id="resumen"><thead><tr>
+    <th title="Cantidad de paneles de pared.">Paneles</th>
+    <th title="Medida exterior de cada panel, con el marco de 1.9 cm incluido. La lana mide 60 × 140 cm.">Medida con marco</th>
+    <th title="Superficie de lana de los 5 paneles, sin contar el marco.">Lana en paredes</th>
+    <th title="Piezas de lana de 60 × 140 cm que hay que cortar. P4 lleva una y los demás dos.">Planchas</th>
+    <th title="Rollos que hay que comprar además de los 3 del techo.">Rollos extra</th>
+    <th title="Tablas de 19 × 90 × 3200 mm que hay que comprar además de las 9 del techo.">Tablas extra</th>
+    <th title="Costo de los rollos y tablas extra, sin tela, cuerda ni fijaciones.">Costo extra</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<section>
+  <h2>Dónde va cada panel</h2>
+  <p class="suave">El cuarto visto desde arriba, con el escritorio en la pared de 2.11. Los muebles están ubicados a ojo a partir de tu imagen.</p>
+  <div class="cols">
+    <svg id="lugar" role="img" aria-label="Plano del cuarto con los paneles de pared"></svg>
+    <ul class="guia">
+      <li><strong>P1.</strong> El más importante. En esa zona rebotan los parlantes hacia tus oídos (líneas punteadas).</li>
+      <li><strong>P2.</strong> Baja el rebote a tu costado, entre P1 y la puerta.</li>
+      <li><strong>P3</strong> y <strong>P4.</strong> Bajan la reverberación general. Para grabar voz, ponte de espaldas a ellos, con el micrófono apuntando hacia ti.</li>
+      <li><strong>P5.</strong> Corta el eco entre la pared del escritorio y la del fondo, que son paralelas.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Cada pared, vista de frente</h2>
+  <p class="suave">Medidas en cm. Las de abajo son horizontales y van de esquina a esquina. El número junto a cada panel es la distancia del piso a su borde inferior.</p>
+  <div class="muros" id="muros"></div>
+</section>
+
+<section>
+  <h2>Cómo cortar la lana</h2>
+  <p>Son 9 piezas iguales de 60 × 140 cm, todas con corte recto. P1, P2, P3 y P5 llevan dos planchas. P4 lleva una sola, pegada a la tela, con aire por detrás: así basta con un rollo extra.</p>
+  <div class="tabla" id="lana"></div>
+</section>
+
+<section>
+  <h2>Cómo cortar la madera</h2>
+  <p>Cada marco lleva 2 lados de 143.8 cm y 2 de 63.8 cm, con esquinas a inglete de 45°. No necesitan travesaño. Lo rayado sobra.</p>
+  <div class="tabla" id="madera"></div>
+</section>
+
+<section>
+  <h2>Costos</h2>
+  <div class="tabla"><table id="costos"><thead><tr>
+    <th title="Parte del proyecto.">Parte</th><th title="Rollos de lana de 10 × 0.60 m, a S/ 40 cada uno.">Rollos</th><th title="Tablas de 19 × 90 × 3200 mm, a S/ 22 cada una.">Tablas</th><th title="Suma de rollos y tablas.">Costo</th></tr></thead><tbody></tbody></table></div>
+  <p class="suave" style="margin-top:12px">No incluye tela, cuerda de nailon, tornillos ni fijaciones.</p>
+</section>
+
+<section>
+  <h2>Antes de cortar o perforar</h2>
+  <p>La altura del cuarto está supuesta en 2.40 m. Las puertas, los listones, la guitarra y los muebles están estimados a partir de tus imágenes. Mídelos, sobre todo el tramo libre de la pared de 3.12, donde P5 entra con unos 16 cm a cada lado.</p>
+  <p>No cuento con la pared de 1.48, porque no sé si es ventana, vidrio o pared.</p>
+  <p>Si puedes, separa los paneles unos 5 cm de la pared: absorben mejor los graves. Cuélgalos del marco de madera, nunca de la tela, y con fijaciones para el tipo de pared que tengas.</p>
+  <p>Coloca primero P1, P2 y P5 y escucha. Si el cuarto ya te suena bien, P3 y P4 pueden esperar.</p>
+</section>
+</main>
+
+<script id="motor">
+/* Unidades: metros. x desde la pared de 3.44, y desde la de 3.12 (igual que en techo_3_paneles.html) */
+const SALA=[[0,0],[3.12,0],[4.30,0.892],[2.11,3.44],[0,3.44]];
+const MARCO=0.019, LANA=[0.60,1.40], ANCHO=LANA[0]+2*MARCO, ALTO=LANA[1]+2*MARCO, FONDO=0.09;
+const ALTURA=2.40, ROLLO=10, TABLA=3.2, SIERRA=0.003, PRECIO={rollo:40,tabla:22}, TECHO={rollos:3,tablas:9};
+/* centro: distancia desde la esquina "a" de su pared; abajo: del piso al borde inferior */
+const PAREDES=[
+  {id:'3.44',a:[0,3.44],b:[0,0],derecha:true,nombre:'Pared de 3.44, a la izquierda del escritorio',cosas:[
+    {t:'Mueble',de:0,a:0.60,alto:0.75},{t:'Puerta',de:2.63,a:3.44,alto:2.10}]},
+  {id:'3.36',a:[2.11,3.44],b:[4.30,0.892],nombre:'Pared de 3.36, la de la guitarra',cosas:[
+    {t:'Puff',de:1.0,a:1.9,alto:0.55},{t:'Guitarra',de:2.62,a:2.94,alto:2.0,base:1.0}]},
+  {id:'3.12',a:[3.12,0],b:[0,0],nombre:'Pared de 3.12, frente al escritorio',cosas:[
+    {t:'Puerta',de:0.96,a:1.83,alto:2.10},{t:'Listones',de:1.83,a:3.12,alto:ALTURA}]}];
+const PANELES=[
+  {n:'P1',pared:0,centro:0.70,abajo:0.80,capas:2},{n:'P2',pared:0,centro:1.70,abajo:0.50,capas:2},
+  {n:'P3',pared:1,centro:0.90,abajo:0.50,capas:2},{n:'P4',pared:1,centro:1.75,abajo:0.50,capas:1},
+  {n:'P5',pared:2,centro:0.48,abajo:0.50,capas:2}];
+const largoDe=w=>Math.hypot(w.b[0]-w.a[0],w.b[1]-w.a[1]);
+/* Reparte piezas en tiras: cada tira tiene largo y la pérdida por corte; primera donde quepa */
+function repartir(piezas,tiras,nueva,corte){
+  const t=tiras.map(x=>({...x,pz:[],usado:0}));
+  for(const p of piezas){let d=t.find(x=>x.usado+p.l<=x.largo+1e-6);if(!d)t.push(d={...nueva(t.filter(x=>x.nueva).length),nueva:true,pz:[],usado:0});
+    d.pz.push({...p,ini:d.usado});d.usado+=p.l+corte}
+  return t}
+const LANAS=repartir(PANELES.flatMap(p=>Array(p.capas).fill({n:p.n,l:LANA[1]})),[{nombre:'Sobrante del rollo 3 del techo',largo:3.0}],k=>({nombre:`Rollo ${TECHO.rollos+1+k}, nuevo`,largo:ROLLO}),0);
+const lados=l=>PANELES.flatMap(p=>[{n:p.n,l},{n:p.n,l}]);
+const MADERAS=repartir([...lados(ALTO),...lados(ANCHO)],[{nombre:'Sobrante tabla 5',largo:1.359},{nombre:'Sobrante tabla 6',largo:1.359}],k=>({nombre:`Tabla ${TECHO.tablas+1+k}`,largo:TABLA}),SIERRA);
+const EXTRA={rollos:LANAS.filter(t=>t.nueva).length,tablas:MADERAS.filter(t=>t.nueva).length};
+const costo=c=>c.rollos*PRECIO.rollo+c.tablas*PRECIO.tabla;
+</script>
+<script>
+const $=s=>document.querySelector(s),cm=x=>Math.round(x*100),AZUL='#1d4f91',COL=['#7fb3a6','#7fb3a6','#e3b04b','#e3b04b','#d98868'];
+const col=n=>COL[PANELES.findIndex(p=>p.n===n)];
+const RAYADO='<defs><pattern id="ray" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V7" stroke="#c3cac7" stroke-width="2"/></pattern></defs>';
+const txt=(x,y,t,o='')=>`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="12" ${o}>${t}</text>`;
+
+/* ---- resumen y costos ---- */
+$('#resumen tbody').innerHTML='<tr>'+[PANELES.length,`${(ANCHO*100).toFixed(1)} × ${(ALTO*100).toFixed(1)} cm`,(PANELES.length*LANA[0]*LANA[1]).toFixed(2)+' m²',PANELES.reduce((s,p)=>s+p.capas,0),EXTRA.rollos,EXTRA.tablas,'S/ '+costo(EXTRA)].map(x=>`<td>${x}</td>`).join('')+'</tr>';
+const TODO={rollos:TECHO.rollos+EXTRA.rollos,tablas:TECHO.tablas+EXTRA.tablas};
+$('#costos tbody').innerHTML=[['Techo, 3 paneles',TECHO],['Paredes, 5 paneles',EXTRA],['<strong>Total</strong>',TODO]].map(([n,c])=>`<tr><td>${n}</td><td>${c.rollos}</td><td>${c.tablas}</td><td>S/ ${costo(c)}</td></tr>`).join('')
+  +`<tr><td>Ya pagado: 2 rollos</td><td>2</td><td>0</td><td>− S/ ${2*PRECIO.rollo}</td></tr><tr><td><strong>Falta gastar</strong></td><td>${TODO.rollos-2}</td><td>${TODO.tablas}</td><td><strong>S/ ${costo(TODO)-2*PRECIO.rollo}</strong></td></tr>`;
+
+/* ---- plano: 2.11 arriba, 3.44 a la izquierda ---- */
+(()=>{
+  const px=p=>[p[0]*100,(3.44-p[1])*100],P=q=>q.map(p=>px(p).map(n=>n.toFixed(1)).join()).join(' ');
+  const caja=(x,y,w,h)=>[[x,y],[x+w,y],[x+w,y+h],[x,y+h]];
+  const en=(w,d,f)=>{const l=largoDe(w),u=[(w.b[0]-w.a[0])/l,(w.b[1]-w.a[1])/l];let n=[-u[1],u[0]];if(n[0]*(1.8-w.a[0])+n[1]*(1.6-w.a[1])<0)n=[-n[0],-n[1]];return [w.a[0]+u[0]*d+n[0]*f,w.a[1]+u[1]*d+n[1]*f]};
+  let h=`<polygon points="${P(SALA)}" fill="#f7f8f7" stroke="#4b575b" stroke-width="5" stroke-linejoin="round"/>`;
+  PAREDES.forEach(w=>w.cosas.filter(c=>['Puerta','Listones'].includes(c.t)).forEach(c=>{const a=px(en(w,c.de,0)),b=px(en(w,c.a,0)),m=px(en(w,(c.de+c.a)/2,.12));
+    h+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${c.t==='Puerta'?'#c89b62':'#8a6a45'}" stroke-width="6" ${c.t==='Puerta'?'':'stroke-dasharray="4 2"'}/>`+txt(m[0],m[1],c.t,w.id==='3.44'?`fill="#5d6a6e" transform="rotate(-90 ${m[0]} ${m[1]})"`:'fill="#5d6a6e"')}));
+  const mueble=(q,t,r=0)=>{const c=px([(q[0][0]+q[2][0])/2,(q[0][1]+q[2][1])/2]);return `<polygon points="${P(q)}" fill="#e4e6e3" stroke="#a9b1ae"/>`+(t?txt(c[0],c[1]+r,t,'fill="#5d6a6e"'):'')};
+  h+=mueble(caja(.30,2.80,1.50,.62),'Escritorio',-14);
+  const silla=[1.055,2.35],par=[[.55,3.10],[1.55,3.10]];
+  par.forEach(s=>{const t=silla[0]/(silla[0]+s[0]),y=silla[1]+t*(s[1]-silla[1]),A=px(s),B=px([0,y]),C=px(silla);
+    h+=`<path d="M${A}L${B}L${C}" fill="none" stroke="#b3261e" stroke-width="1.2" stroke-dasharray="5 4"/>`});
+  par.forEach(s=>{h+=`<polygon points="${P(caja(s[0]-.09,s[1]-.09,.18,.18))}" fill="#3b4649"/>`});
+  {const c=px(silla);h+=`<circle cx="${c[0]}" cy="${c[1]}" r="19" fill="#3b4649"/>`+txt(c[0],c[1],'Tú','fill="#fff" font-weight="600"')}
+  {const c=px(en(PAREDES[1],1.45,.62));h+=`<circle cx="${c[0]}" cy="${c[1]}" r="34" fill="#e4e6e3" stroke="#a9b1ae"/>`+txt(c[0],c[1],'Puff','fill="#5d6a6e"')}
+  {const c=px(en(PAREDES[1],2.78,.10));h+=txt(c[0]-22,c[1]+12,'Guitarra','fill="#5d6a6e"')+`<line x1="${px(en(PAREDES[1],2.62,.05))[0]}" y1="${px(en(PAREDES[1],2.62,.05))[1]}" x2="${px(en(PAREDES[1],2.94,.05))[0]}" y2="${px(en(PAREDES[1],2.94,.05))[1]}" stroke="#3b4649" stroke-width="5"/>`}
+  PANELES.forEach(p=>{const w=PAREDES[p.pared],d=p.centro-ANCHO/2,e=p.centro+ANCHO/2,m=px(en(w,p.centro,.26));
+    h+=`<polygon points="${P([en(w,d,.03),en(w,e,.03),en(w,e,.03+FONDO),en(w,d,.03+FONDO)])}" fill="${col(p.n)}" stroke="#4a3018" stroke-width="1.6"/><circle cx="${m[0]}" cy="${m[1]}" r="12" fill="#fff" stroke="#4a3018" stroke-width="1.2"/>`+txt(m[0],m[1],p.n,'font-weight="700"')});
+  [['2.11',[1.055,3.60]],['3.44',[-.17,1.72],-90],['3.12',[1.56,-.17]],['1.48',[3.83,.30]],['3.36',[3.35,2.28]]].forEach(([t,p,g])=>{const q=px(p);h+=txt(q[0],q[1],t,`font-weight="600" ${g?`transform="rotate(${g} ${q[0]} ${q[1]})"`:''}`)});
+  $('#lugar').setAttribute('viewBox','-30 -30 490 404');$('#lugar').innerHTML=h;
+})();
+
+/* ---- paredes de frente ---- */
+$('#muros').innerHTML=PAREDES.map((w,i)=>{
+  const L=largoDe(w),X=d=>(w.derecha?L-d:d)*100,Y=z=>(ALTURA-z)*100;
+  const barra=(de,a,z0,z1,at)=>`<rect x="${Math.min(X(de),X(a)).toFixed(1)}" y="${Y(z1).toFixed(1)}" width="${((a-de)*100).toFixed(1)}" height="${((z1-z0)*100).toFixed(1)}" ${at}/>`;
+  let h=`<rect width="${L*100}" height="${ALTURA*100}" fill="#f7f8f7" stroke="#4b575b" stroke-width="3"/>`;
+  w.cosas.forEach(c=>{const m=X((c.de+c.a)/2);h+=barra(c.de,c.a,c.base||0,c.alto,c.t==='Puerta'?'fill="#ecd9bd" stroke="#c89b62"':c.t==='Listones'?'fill="#d9c3a3" stroke="#8a6a45"':'fill="#e4e6e3" stroke="#a9b1ae"');
+    h+=txt(m,c.t==='Mueble'?Y(.3):c.t==='Puff'?Y(.12):Y(((c.base||0)+c.alto)/2),c.t,`fill="#5d6a6e"${c.t==='Guitarra'?` transform="rotate(-90 ${m} ${Y(1.5)})"`:''}`)});
+  const ps=PANELES.filter(p=>p.pared===i);
+  ps.forEach(p=>{const x=X(p.centro),a=p.centro-ANCHO/2,b=p.centro+ANCHO/2;
+    h+=barra(a,b,p.abajo,p.abajo+ALTO,'fill="#a8743f" stroke="#4a3018"')+barra(a+MARCO,b-MARCO,p.abajo+MARCO,p.abajo+ALTO-MARCO,`fill="${col(p.n)}" stroke="#4a3018" stroke-width=".7"`)
+      +txt(x,Y(p.abajo+ALTO/2)-10,p.n,'font-size="20" font-weight="700" style="font-size:20px"')+txt(x,Y(p.abajo+ALTO/2)+12,`${cm(ANCHO)} × ${cm(ALTO)}`)
+      +`<path d="M${x} ${Y(p.abajo)}V${Y(0)}M${x-4} ${Y(p.abajo)+.5}h8M${x-4} ${Y(0)}h8" stroke="${AZUL}" stroke-width="1.3"/><rect x="${x-14}" y="${Y(p.abajo/2)-8}" width="28" height="16" rx="3" fill="#fff" stroke="${AZUL}" stroke-width=".8"/>`+txt(x,Y(p.abajo/2),cm(p.abajo),`font-weight="700" fill="${AZUL}"`)});
+  // cadena horizontal: esquina, bordes de paneles y primer obstáculo después del último panel
+  const m=[0];ps.forEach(p=>m.push(p.centro-ANCHO/2,p.centro+ANCHO/2));const u=m[m.length-1],o=w.cosas.filter(c=>c.de>=u).sort((a,b)=>a.de-b.de)[0];if(o)m.push(o.de);m.push(L);
+  const y=ALTURA*100+14;m.forEach((d,k)=>{h+=`<path d="M${X(d)} ${y-5}v10" stroke="${AZUL}" stroke-width="1.4"/>`;if(!k)return;const a=X(m[k-1]),b=X(d);h+=`<path d="M${a} ${y}H${b}" stroke="${AZUL}"/>`+txt((a+b)/2,y+14,cm(d-m[k-1]),`font-weight="700" fill="${AZUL}"`)});
+  const esq=w.id==='3.12'?'Esquina con la pared de 1.48':'Esquina del escritorio';
+  h+=`<text x="${X(0)}" y="${y+36}" text-anchor="${w.derecha?'end':'start'}" font-size="12" fill="#5d6a6e">${esq}</text>`;
+  return `<div><h3>${w.nombre}</h3><div class="tabla"><svg viewBox="-4 -4 360 ${ALTURA*100+62}" style="max-width:520px" role="img" aria-label="${w.nombre}">${h}</svg></div></div>`}).join('');
+
+/* ---- cortes ---- */
+function tiras(T,total,nom,alto,ancho){const e=1000/total,paso=alto+16;
+  return `<svg viewBox="-${ancho} -2 ${1004+ancho} ${T.length*paso}" style="min-width:760px" role="img" aria-label="Plan de corte">${RAYADO}`+T.map((t,k)=>{const y=k*paso;
+    return `<text x="-${ancho}" y="${y+alto/2}" dominant-baseline="central" font-size="13" font-weight="600">${t.nombre}</text><rect x="0" y="${y}" width="${t.largo*e}" height="${alto}" fill="url(#ray)" stroke="#8b9693"/>`
+      +t.pz.map(q=>`<rect x="${q.ini*e}" y="${y}" width="${q.l*e}" height="${alto}" fill="${col(q.n)}" stroke="#1f2a2e" stroke-width="1.2"/>`+txt((q.ini+q.l/2)*e,y+alto/2,`${q.n}: ${nom(q.l)}`,'font-weight="600"')).join('')
+      +(t.largo-t.usado>.25?txt((t.usado+t.largo)/2*e,y+alto/2,`sobran ${cm(t.largo-t.usado)}`,'stroke="#fff" stroke-width="4" paint-order="stroke"'):'')}).join('')+'</svg>'}
+$('#lana').innerHTML=tiras(LANAS,ROLLO,cm,56,200);
+$('#madera').innerHTML=tiras(MADERAS,TABLA,l=>(l*100).toFixed(1),27,130);
+</script>
+</body>
+</html>
