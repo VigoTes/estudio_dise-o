@@ -1,0 +1,35 @@
+# Paneles acústicos del techo
+
+Diseño de los paneles acústicos para el techo de un estudio-oficina.
+
+## Archivos
+
+- `paneles_techo.html`: la página. Es un solo archivo, sin dependencias ni compilación; se abre con doble clic.
+- `medidas_estudio.jpeg`: medidas de la sala, vista desde arriba.
+- `propuesta1.jpeg`: idea inicial de distribución. Está girada 180° respecto a la anterior; la página usa esta orientación.
+
+## Datos fijos
+
+- Rollos de lana de vidrio de 10 × 0.60 m y 5 cm de grosor. Cada panel lleva doble plancha (10 cm).
+- Hay 2 rollos comprados y se pueden comprar más.
+- Los marcos son de madera de 2 cm de grosor y van por fuera de la lana.
+- El techo es plano, sin lámparas ni vigas.
+- Prioridad: pocos cortes, porque la lana suelta fibras irritantes. Después, cubrir casi todo el techo.
+
+## Cómo está hecha la página
+
+- El primer `<script>` (`id="motor"`) calcula y no toca el DOM, así que se puede probar con Node. El segundo dibuja.
+- Unidades del motor: metros. Origen en la esquina superior izquierda del plano.
+- `VERSIONES[].paneles` guarda el contorno de la **lana**. `contorno(p, MARCO)` da el contorno exterior, con la madera.
+- En la propuesta original, las medidas de la imagen son exteriores: la lana se obtiene restando el marco.
+- Para ahorrar cortes, un lado de la lana debe ser múltiplo de 60 cm.
+- El plano muestra medidas exteriores y el espacio libre entre marcos (`espacios()`).
+- Las piezas se pueden girar 180° en el rollo, pero no voltear.
+- El gráfico no es interactivo: no se arrastran paneles ni esquinas (decisión del usuario).
+
+## Forma de trabajo
+
+- Responder y escribir todo en español.
+- Hacer un commit por cada pedido del usuario, al terminarlo y comprobarlo.
+- Mensajes de commit en español, solo con la descripción del cambio, sin atribución a Claude.
+- Tras cambiar medidas, comprobar que los paneles no se superpongan ni se salgan de la sala, y revisar el dibujo en el navegador.
