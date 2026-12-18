@@ -265,7 +265,7 @@ function plano(){
   espacios(P).forEach(e=>{ // flecha que cruza el hueco y su medida a lo largo del hueco
     const A=px(e.a),B=px(e.b),l=Math.hypot(B[0]-A[0],B[1]-A[1]),u=[(B[0]-A[0])/l,(B[1]-A[1])/l],n=[-u[1],u[0]],pt=(o,x,y)=>(o[0]+u[0]*x+n[0]*y).toFixed(1)+' '+(o[1]+u[1]*x+n[1]*y).toFixed(1);
     h+=`<path d="M${pt(A,0,0)}L${pt(B,0,0)}M${pt(A,2.2,1.8)}L${pt(A,0,0)}L${pt(A,2.2,-1.8)}M${pt(B,-2.2,1.8)}L${pt(B,0,0)}L${pt(B,-2.2,-1.8)}" fill="none" stroke="${ROJO}" stroke-width="1.1"/>`;
-    const sg=n[0]+n[1]<0?-1:1,x=(A[0]+B[0])/2+n[0]*22*sg,y=(A[1]+B[1])/2+n[1]*22*sg;
+    const sep=Math.abs(n[1])>.9?30:22,sg=Math.abs(n[1])>.9?-Math.sign(n[1]):n[0]+n[1]<0?-1:1,x=(A[0]+B[0])/2+n[0]*sep*sg,y=(A[1]+B[1])/2+n[1]*sep*sg;
     h+=`<rect x="${(x-15).toFixed(1)}" y="${(y-6.5).toFixed(1)}" width="30" height="13" rx="2.5" fill="#fff" stroke="${ROJO}" stroke-width=".8"/><text x="${x.toFixed(1)}" y="${(y+3.6).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="${ROJO}">${cm(e.g)} cm</text>`});
   s.innerHTML=h;
 }
