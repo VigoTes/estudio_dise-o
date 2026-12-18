@@ -8,6 +8,7 @@ Diseño de los paneles acústicos para el techo y las paredes de un estudio-ofic
   - P1 a P3, techo: diseño elegido por el usuario, a 24 cm de las paredes. Contornos en `TECHO`.
   - P4 a P6, pared de 3.44, y P7 a P9, pared de 3.36: verticales e iguales, en `MUROS`. El usuario no quiere panel en la pared del escritorio.
 - Las páginas anteriores (`paneles_techo.html`, `techo_3_paneles.html` y `paneles_pared.html`) están en el historial de git, en el commit `0573d76`.
+- `renders/`: imágenes 3D del cuarto con los 9 paneles en tela negra (color provisional). Si cambian las medidas, correr `node renders/geometria.cjs` (crea `geo.json` a partir de la página) y luego `renders/render.py` con Blender 4.5; el uso está al inicio del archivo. Blender no está instalado en el equipo: se usó la versión portátil.
 - `guia.jpeg`: cómo planea amoblar el cuarto, mirando hacia el escritorio (pared de 2.11 m).
 - `medidas_estudio.jpeg`: medidas de la sala. Está vista desde abajo, mirando al techo (el mástil de la guitarra apunta hacia él), igual que `propuesta1.jpeg`.
 - `propuesta1.jpeg`: idea inicial de distribución. Está girada 180° respecto a la anterior; la página usa esta orientación.
