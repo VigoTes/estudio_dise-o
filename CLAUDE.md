@@ -4,7 +4,7 @@ Diseño de los paneles acústicos para el techo de un estudio-oficina.
 
 ## Archivos
 
-- `techo_3_paneles.html`: página en la que se trabaja ahora. Solo el diseño de 3 paneles, en dos versiones: `actual` y `pareja` (todos los lados a 24 cm de las paredes).
+- `techo_3_paneles.html`: página en la que se trabaja ahora. Es el diseño elegido por el usuario: 3 paneles con todos los lados a 24 cm de las paredes. Los contornos están en `PANELES`.
 - `paneles_techo.html`: comparación anterior de 4 distribuciones. Se conserva como referencia.
 - Cada página es un solo archivo, sin dependencias ni compilación; se abre con doble clic. El motor está copiado en las dos.
 - `medidas_estudio.jpeg`: medidas de la sala, vista desde arriba.
@@ -14,7 +14,7 @@ Diseño de los paneles acústicos para el techo de un estudio-oficina.
 
 - Rollos de lana de vidrio de 10 × 0.60 m y 5 cm de grosor. Cada panel lleva siempre doble plancha (10 cm); no ofrecer la opción de una sola.
 - Hay 2 rollos comprados y se pueden comprar más.
-- Los marcos son de madera de 1.9 cm de grosor y van por fuera de la lana.
+- Los marcos son de tablas de 19 × 90 × 3200 mm (1.9 cm de grosor) y van por fuera de la lana.
 - El techo es plano, sin lámparas ni vigas.
 - Prioridad: pocos cortes, porque la lana suelta fibras irritantes. Después, cubrir casi todo el techo.
 
@@ -22,7 +22,7 @@ Diseño de los paneles acústicos para el techo de un estudio-oficina.
 
 - El primer `<script>` (`id="motor"`) calcula y no toca el DOM, así que se puede probar con Node. El segundo dibuja.
 - Unidades del motor: metros. Origen en la esquina superior izquierda del plano.
-- `VERSIONES[].paneles` guarda el contorno de la **lana**. `contorno(p, MARCO)` da el contorno exterior, con la madera.
+- `VERSIONES[].paneles` (o `PANELES` en la página de 3 paneles) guarda el contorno de la **lana**. `contorno(p, MARCO)` da el contorno exterior, con la madera.
 - En la propuesta original, las medidas de la imagen son exteriores: la lana se obtiene restando el marco.
 - Para ahorrar cortes, un lado de la lana debe ser múltiplo de 60 cm.
 - El plano muestra medidas exteriores el espacio libre entre marcos (`espacios()`, en rojo) y entre marco y pared (`espaciosPared()`, en azul).
