@@ -27,6 +27,7 @@ Diseño de los paneles acústicos para el techo y las paredes de un estudio-ofic
 - La puerta de la pared de 3.44 m mide 76 cm en total; se supone pegada a la esquina con la de 3.12 m.
 - La pared de 3.12 m tiene dos puertas. Desde la esquina con la de 3.44 m: 9 cm, puerta de 75 (entre los listones), 44 cm, puerta de 87 y 97 cm hasta la ventana.
 - Estimado de las imágenes, sin confirmar: alto de las puertas, interruptor, guitarra y muebles.
+- Acabado: marco de madera a la vista y tela negra, engrapada por dentro del marco. En el techo va lana / tela / lana / tela, para que cada tela cargue una plancha. El usuario prefirió esto a una cuerda o una malla, para no complicar el armado.
 
 ## Cómo está hecha la página
 
