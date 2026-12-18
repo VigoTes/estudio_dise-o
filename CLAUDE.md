@@ -23,7 +23,7 @@ Diseño de los paneles acústicos para el techo de un estudio-oficina.
 - `VERSIONES[].paneles` guarda el contorno de la **lana**. `contorno(p, MARCO)` da el contorno exterior, con la madera.
 - En la propuesta original, las medidas de la imagen son exteriores: la lana se obtiene restando el marco.
 - Para ahorrar cortes, un lado de la lana debe ser múltiplo de 60 cm.
-- El plano muestra medidas exteriores y el espacio libre entre marcos (`espacios()`).
+- El plano muestra medidas exteriores el espacio libre entre marcos (`espacios()`, en rojo) y entre marco y pared (`espaciosPared()`, en azul).
 - Las piezas se pueden girar 180° en el rollo, pero no voltear.
 - El gráfico no es interactivo: no se arrastran paneles ni esquinas (decisión del usuario). Solo cambia la vista: desde arriba o desde abajo, y giros de 90°.
 - Vista por defecto (pedida por el usuario): pared de 2.11 m arriba y la de 3.44 m a la izquierda. Corresponde a mirar el techo desde abajo (`espejo:true, giro:2`).
