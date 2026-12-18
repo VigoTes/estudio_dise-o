@@ -44,7 +44,7 @@ h3{font-size:17px;margin:18px 0 4px}.rollo h4{font-size:16px;margin:0 0 4px}.pas
     <th title="Cantidad de paneles de pared.">Paneles</th>
     <th title="Medida exterior de cada panel, con el marco de 1.9 cm incluido. La lana mide 60 × 140 cm.">Medida con marco</th>
     <th title="Superficie de lana de los 5 paneles, sin contar el marco.">Lana en paredes</th>
-    <th title="Piezas de lana de 60 × 140 cm que hay que cortar. P4 lleva una y los demás dos.">Planchas</th>
+    <th title="Planchas de lana de 60 × 140 cm, dos por panel. Una de las de P4 se arma con tres sobrantes.">Planchas</th>
     <th title="Rollos que hay que comprar además de los 3 del techo.">Rollos extra</th>
     <th title="Tablas de 19 × 90 × 3200 mm que hay que comprar además de las 9 del techo.">Tablas extra</th>
     <th title="Costo de los rollos y tablas extra, sin tela, cuerda ni fijaciones.">Costo extra</th></tr></thead><tbody></tbody></table></div>
@@ -72,7 +72,7 @@ h3{font-size:17px;margin:18px 0 4px}.rollo h4{font-size:16px;margin:0 0 4px}.pas
 
 <section>
   <h2>Cómo cortar la lana</h2>
-  <p>Son 9 piezas iguales de 60 × 140 cm, todas con corte recto. P1, P2, P3 y P5 llevan dos planchas. P4 lleva una sola, pegada a la tela, con aire por detrás: así basta con un rollo extra.</p>
+  <p>Todos los paneles llevan doble plancha, y todos los cortes son rectos. Son 9 piezas enteras de 60 × 140 cm. La décima, la plancha trasera de P4, se arma con tres sobrantes de 113, 20 y 7 cm puestos uno a continuación del otro. Queda escondida, y así basta con un rollo extra.</p>
   <div class="tabla" id="lana"></div>
 </section>
 
@@ -92,6 +92,7 @@ h3{font-size:17px;margin:18px 0 4px}.rollo h4{font-size:16px;margin:0 0 4px}.pas
 <section>
   <h2>Antes de cortar o perforar</h2>
   <p>La altura del cuarto está supuesta en 2.40 m. Las puertas, los listones, la guitarra y los muebles están estimados a partir de tus imágenes. Mídelos, sobre todo el tramo libre de la pared de 3.12, donde P5 entra con unos 16 cm a cada lado.</p>
+  <p>Si se te estropea una plancha, los sobrantes ya no alcanzan para otra: haría falta un rollo más (S/ 40).</p>
   <p>No cuento con la pared de 1.48, porque no sé si es ventana, vidrio o pared.</p>
   <p>Si puedes, separa los paneles unos 5 cm de la pared: absorben mejor los graves. Cuélgalos del marco de madera, nunca de la tela, y con fijaciones para el tipo de pared que tengas.</p>
   <p>Coloca primero P1, P2 y P5 y escucha. Si el cuarto ya te suena bien, P3 y P4 pueden esperar.</p>
@@ -113,7 +114,7 @@ const PAREDES=[
     {t:'Puerta',de:0.96,a:1.83,alto:2.10},{t:'Listones',de:1.83,a:3.12,alto:ALTURA}]}];
 const PANELES=[
   {n:'P1',pared:0,centro:0.70,abajo:0.80,capas:2},{n:'P2',pared:0,centro:1.70,abajo:0.50,capas:2},
-  {n:'P3',pared:1,centro:0.90,abajo:0.50,capas:2},{n:'P4',pared:1,centro:1.75,abajo:0.50,capas:1},
+  {n:'P3',pared:1,centro:0.90,abajo:0.50,capas:2},{n:'P4',pared:1,centro:1.75,abajo:0.50,capas:2},
   {n:'P5',pared:2,centro:0.48,abajo:0.50,capas:2}];
 const largoDe=w=>Math.hypot(w.b[0]-w.a[0],w.b[1]-w.a[1]);
 /* Reparte piezas en tiras: cada tira tiene largo y la pérdida por corte; primera donde quepa */
@@ -122,7 +123,9 @@ function repartir(piezas,tiras,nueva,corte){
   for(const p of piezas){let d=t.find(x=>x.usado+p.l<=x.largo+1e-6);if(!d)t.push(d={...nueva(t.filter(x=>x.nueva).length),nueva:true,pz:[],usado:0});
     d.pz.push({...p,ini:d.usado});d.usado+=p.l+corte}
   return t}
-const LANAS=repartir(PANELES.flatMap(p=>Array(p.capas).fill({n:p.n,l:LANA[1]})),[{nombre:'Sobrante del rollo 3 del techo',largo:3.0}],k=>({nombre:`Rollo ${TECHO.rollos+1+k}, nuevo`,largo:ROLLO}),0);
+/* La plancha trasera de P4 se arma con sobrantes: 113 + 20 + 7 = 140 cm */
+const PARCHES=[1.13,0.20,0.07].map(l=>({n:'P4',l}));
+const LANAS=repartir([PARCHES[0],...PANELES.flatMap(p=>Array(p.n==='P4'?1:p.capas).fill({n:p.n,l:LANA[1]})),PARCHES[1],PARCHES[2]],[{nombre:'Sobrante del rollo 1 del techo',largo:1.135},{nombre:'Sobrante del rollo 3 del techo',largo:3.0}],k=>({nombre:`Rollo ${TECHO.rollos+1+k}, nuevo`,largo:ROLLO}),0);
 const lados=l=>PANELES.flatMap(p=>[{n:p.n,l},{n:p.n,l}]);
 const MADERAS=repartir([...lados(ALTO),...lados(ANCHO)],[{nombre:'Sobrante tabla 5',largo:1.359},{nombre:'Sobrante tabla 6',largo:1.359}],k=>({nombre:`Tabla ${TECHO.tablas+1+k}`,largo:TABLA}),SIERRA);
 const EXTRA={rollos:LANAS.filter(t=>t.nueva).length,tablas:MADERAS.filter(t=>t.nueva).length};
@@ -184,9 +187,9 @@ $('#muros').innerHTML=PAREDES.map((w,i)=>{
 
 /* ---- cortes ---- */
 function tiras(T,total,nom,alto,ancho){const e=1000/total,paso=alto+16;
-  return `<svg viewBox="-${ancho} -2 ${1004+ancho} ${T.length*paso}" style="min-width:760px" role="img" aria-label="Plan de corte">${RAYADO}`+T.map((t,k)=>{const y=k*paso;
+  return `<svg viewBox="-${ancho} -2 ${1004+ancho+(T.some(t=>t.pz.some(q=>q.l*e<45))?56:0)} ${T.length*paso}" style="min-width:760px" role="img" aria-label="Plan de corte">${RAYADO}`+T.map((t,k)=>{const y=k*paso;
     return `<text x="-${ancho}" y="${y+alto/2}" dominant-baseline="central" font-size="13" font-weight="600">${t.nombre}</text><rect x="0" y="${y}" width="${t.largo*e}" height="${alto}" fill="url(#ray)" stroke="#8b9693"/>`
-      +t.pz.map(q=>`<rect x="${q.ini*e}" y="${y}" width="${q.l*e}" height="${alto}" fill="${col(q.n)}" stroke="#1f2a2e" stroke-width="1.2"/>`+txt((q.ini+q.l/2)*e,y+alto/2,`${q.n}: ${nom(q.l)}`,'font-weight="600"')).join('')
+      +t.pz.map(q=>`<rect x="${q.ini*e}" y="${y}" width="${q.l*e}" height="${alto}" fill="${col(q.n)}" stroke="#1f2a2e" stroke-width="1.2"/>`+(q.l*e<45?`<text x="${t.largo*e+8}" y="${y+alto/2}" dominant-baseline="central" font-size="12" font-weight="600">${q.n}: ${nom(q.l)}</text>`:txt((q.ini+q.l/2)*e,y+alto/2,`${q.n}: ${nom(q.l)}`,'font-weight="600"'))).join('')
       +(t.largo-t.usado>.25?txt((t.usado+t.largo)/2*e,y+alto/2,`sobran ${cm(t.largo-t.usado)}`,'stroke="#fff" stroke-width="4" paint-order="stroke"'):'')}).join('')+'</svg>'}
 $('#lana').innerHTML=tiras(LANAS,ROLLO,cm,56,200);
 $('#madera').innerHTML=tiras(MADERAS,TABLA,l=>(l*100).toFixed(1),27,130);

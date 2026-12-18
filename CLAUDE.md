@@ -5,7 +5,7 @@ Diseño de los paneles acústicos para el techo de un estudio-oficina.
 ## Archivos
 
 - `techo_3_paneles.html`: página en la que se trabaja ahora. Es el diseño elegido por el usuario: 3 paneles con todos los lados a 24 cm de las paredes. Los contornos están en `PANELES`.
-- `paneles_pared.html`: 5 paneles de pared, con ubicación, cortes y costos. Usa los sobrantes del techo (3 m del rollo 3 y las tablas 5 y 6): si cambia el diseño del techo, revisar sus constantes `TECHO`, `LANAS` y `MADERAS`.
+- `paneles_pared.html`: 5 paneles de pared, con ubicación, cortes y costos. Usa los sobrantes del techo (1.13 m del rollo 1, 3 m del rollo 3 y las tablas 5 y 6): si cambia el diseño del techo, revisar sus constantes `TECHO`, `LANAS` y `MADERAS`.
 - `guia.jpeg`: cómo planea amoblar el cuarto, mirando hacia el escritorio (pared de 2.11 m).
 - `paneles_techo.html`: comparación anterior de 4 distribuciones. Se conserva como referencia.
 - Cada página es un solo archivo, sin dependencias ni compilación; se abre con doble clic. El motor está copiado en las dos.
