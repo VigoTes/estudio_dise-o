@@ -75,7 +75,7 @@ h3{font-size:17px;margin:18px 0 4px}.rollo h4{font-size:16px;margin:0 0 4px}.pas
       <li><strong>P4.</strong> El más importante de las paredes. En esa zona rebotan los parlantes hacia tus oídos (líneas punteadas).</li>
       <li><strong>P5</strong> y <strong>P6.</strong> Bajan el rebote a tu costado y hacia el fondo, hasta la puerta.</li>
       <li><strong>P7, P8</strong> y <strong>P9.</strong> Bajan la reverberación general. Para grabar voz, ponte de espaldas a ellos, con el micrófono apuntando hacia ti.</li>
-      <li><strong>Ventana.</strong> El vidrio refleja mucho y devuelve parte del parlante derecho hacia ti. Ponle una cortina gruesa, con pliegues, y ciérrala al mezclar y al grabar.</li>
+      <li><strong>Ventana.</strong> Empieza a 104 cm del piso; debajo hay muro de concreto. El vidrio refleja mucho y devuelve parte del parlante derecho hacia ti. Ponle una cortina gruesa, con pliegues, y ciérrala al mezclar y al grabar.</li>
     </ul>
   </div>
   <h3>Cada pared, vista de frente</h3>
@@ -135,13 +135,14 @@ h3{font-size:17px;margin:18px 0 4px}.rollo h4{font-size:16px;margin:0 0 4px}.pas
   <h2>Antes de empezar</h2>
   <h3>Mide primero</h3>
   <p>La forma de la sala sale de tus cinco medidas, suponiendo que la pared de 3.44 está a escuadra con las de 3.12 y 2.11. Mide las dos diagonales del techo antes de fabricar P1, P2 y P3.</p>
-  <p>La puerta de la pared de 3.44 mide 76 cm. Si llega hasta la esquina del fondo, P6 queda a 18 cm de ella. La guitarra, el interruptor, los muebles y la altura de las puertas están estimados: mídelos antes de perforar.</p>
+  <p>La puerta de la pared de 3.44 mide 76 cm. Si llega hasta la esquina del fondo, P6 queda a 18 cm de ella. La guitarra, el interruptor, los muebles, el borde de arriba de la ventana y la altura de las puertas están estimados: mídelos antes de perforar.</p>
   <h3>Al cortar y armar</h3>
   <p>El cálculo no deja holgura por corte. Corta primero una pieza de prueba y comprueba cómo entra en el marco.</p>
   <p>La tabla tiene 90 mm de alto y la doble plancha mide 100 mm: la lana queda 1 cm más alta que el marco. En P1 y P2, el travesaño la aprieta solo en esa franja. En lo demás, deja que sobresalga por detrás: si la aprietas, la tela hace panza.</p>
   <p>La punta más cerrada de P3 mide unos 41°. Para unirla a inglete hay que cortar cada tabla a unos 70°, más de lo que permiten muchas ingletadoras. Pregunta al carpintero o resuelve esa esquina a tope, con una tabla apoyada contra la otra.</p>
   <h3>Al instalar</h3>
-  <p>Cuelga los paneles del marco de madera, nunca de la tela, con fijaciones para tu tipo de techo y pared. Los del techo cuelgan a 10 cm: el espacio alcanza para los travesaños y el borde de abajo queda a unos 2.21 m del piso. Si una puerta abre hacia adentro, comprueba que pase por debajo de P1. En las paredes, unos 5 cm de separación ayudan con los graves.</p>
+  <p>Cuelga los paneles del marco de madera, nunca de la tela, con tacos para concreto en el techo. Los del techo cuelgan a 10 cm: el espacio alcanza para los travesaños y el borde de abajo queda a unos 2.21 m del piso. Si una puerta abre hacia adentro, comprueba que pase por debajo de P1. En las paredes, unos 5 cm de separación ayudan con los graves.</p>
+  <p>Cada panel del techo pesa, a ojo, entre 10 y 17 kg. Usa 4 puntos por panel, a unos 20 cm de las esquinas: arriba, un cáncamo con taco metálico de expansión M6 para concreto; abajo, un cáncamo de unos 4 × 40 mm atornillado al canto del marco, con agujero guía; y entre los dos, cadena corta o cable de acero. La cadena permite nivelar eslabón por eslabón. Antes de perforar, ubica los tubos de luz que pasan por la losa.</p>
   <p>Si prefieres ir por etapas, de las paredes instala primero P4, P5, P7 y P8, y escucha. P6 y P9 pueden esperar.</p>
   <p>La pared del escritorio y la del fondo son paralelas y no llevan paneles. Cuando termines, aplaude entre las dos: si oyes un eco metálico, conviene agregar un panel en una de ellas. Con la lana que sobra del último rollo alcanza para dos más como los de pared.</p>
 </section>
@@ -304,7 +305,7 @@ const PAREDES=[
   {id:'3.36',a:[2.11,3.44],b:[4.30,0.892],nombre:'Pared de 3.36, la de la guitarra',cosas:[
     {t:'Puff',de:1.0,a:1.9,alto:0.55},{t:'Guitarra',de:2.62,a:2.94,alto:2.0,base:1.0}]},
   {id:'2.11',a:[0,3.44],b:[2.11,3.44],cosas:[]},
-  {id:'1.48',a:[4.30,0.892],b:[3.12,0],cosas:[{t:'Ventana',de:0.05,a:1.43,alto:2.1}]},
+  {id:'1.48',a:[4.30,0.892],b:[3.12,0],nombre:'Pared de 1.48, la de la ventana',esquina:'Esquina de la guitarra',cosas:[{t:'Ventana',de:0.05,a:1.43,alto:2.1,base:1.04}]},
   {id:'3.12',a:[3.12,0],b:[0,0],nombre:'Pared de 3.12, la del fondo',esquina:'Esquina de la ventana',cosas:[ // desde la ventana: 97 + 87 + 44 + 75 + 9 cm
     {t:'Interruptor',de:0.40,a:0.52,alto:1.22,base:1.10},{t:'Puerta',de:0.97,a:1.84,alto:2.10},{t:'Listones',de:1.84,a:2.28,alto:ALTURA},
     {t:'Puerta',de:2.28,a:3.03,alto:2.10},{t:'Listones',de:3.03,a:3.12,alto:ALTURA,mudo:true}]}];
@@ -497,13 +498,15 @@ function frentes(){$('#muros').innerHTML=PAREDES.map((w,i)=>{if(!w.nombre)return
   const L=largoDe(w),X=d=>(w.derecha?L-d:d)*100,Y=z=>(ALTURA-z)*100;
   const barra=(de,a,z0,z1,at)=>`<rect x="${Math.min(X(de),X(a)).toFixed(1)}" y="${Y(z1).toFixed(1)}" width="${((a-de)*100).toFixed(1)}" height="${((z1-z0)*100).toFixed(1)}" ${at}/>`;
   let h=`<rect width="${L*100}" height="${ALTURA*100}" fill="#f7f8f7" stroke="#4b575b" stroke-width="3"/>`;
-  w.cosas.forEach(c=>{const m=X((c.de+c.a)/2);h+=barra(c.de,c.a,c.base||0,c.alto,c.t==='Puerta'?'fill="#ecd9bd" stroke="#c89b62"':'fill="#e4e6e3" stroke="#a9b1ae"');
+  w.cosas.forEach(c=>{const m=X((c.de+c.a)/2);h+=barra(c.de,c.a,c.base||0,c.alto,c.t==='Puerta'?'fill="#ecd9bd" stroke="#c89b62"':c.t==='Ventana'?'fill="#cfe6f3" stroke="#4b575b"':'fill="#e4e6e3" stroke="#a9b1ae"');
     if(!c.mudo)h+=txt(m,c.t==='Mueble'?Y(.3):c.t==='Puff'?Y(.12):c.t==='Interruptor'?Y(1.0):Y(((c.base||0)+c.alto)/2),c.t,`fill="#5d6a6e"${c.t==='Listones'?' style="font-size:10px"':''}${c.t==='Guitarra'?` transform="rotate(-90 ${m} ${Y(1.5)})"`:''}`)});
   const ps=MUROS.filter(p=>p.pared===i);
   ps.forEach(p=>{const x=X(p.centro),a=p.centro-ANCHO_P/2,b=p.centro+ANCHO_P/2,H=ALTO_P;
     h+=barra(a,b,p.abajo,p.abajo+H,'fill="#a8743f" stroke="#4a3018"')+barra(a+MARCO,b-MARCO,p.abajo+MARCO,p.abajo+H-MARCO,`fill="${color(+p.n.slice(1)-1)}" stroke="#4a3018" stroke-width=".7"`)
       +txt(x,Y(p.abajo+H/2)-10,p.n,'font-size="20" font-weight="700" style="font-size:20px"')+txt(x,Y(p.abajo+H/2)+12,`${cm(ANCHO_P)} × ${cm(H)}`)
       +`<path d="M${x} ${Y(p.abajo)}V${Y(0)}M${x-4} ${Y(p.abajo)+.5}h8M${x-4} ${Y(0)}h8" stroke="${AZUL}" stroke-width="1.3"/><rect x="${x-14}" y="${Y(p.abajo/2)-8}" width="28" height="16" rx="3" fill="#fff" stroke="${AZUL}" stroke-width=".8"/>`+txt(x,Y(p.abajo/2),cm(p.abajo),`font-weight="700" fill="${AZUL}"`)});
+  w.cosas.filter(c=>c.t==='Ventana').forEach(c=>{const x=X((c.de+c.a)/2); // alto del muro bajo la ventana
+    h+=`<path d="M${x} ${Y(c.base)}V${Y(0)}M${x-4} ${Y(c.base)}h8M${x-4} ${Y(0)}h8" stroke="${AZUL}" stroke-width="1.3"/><rect x="${x-17}" y="${Y(c.base/2)-8}" width="34" height="16" rx="3" fill="#fff" stroke="${AZUL}" stroke-width=".8"/>`+txt(x,Y(c.base/2),cm(c.base),`font-weight="700" fill="${AZUL}"`)+txt(x-38,Y(c.base/2),'muro','fill="#5d6a6e"')});
   // cadena horizontal: esquina, bordes de paneles y primer obstáculo después del último panel
   const m=[0];ps.forEach(p=>m.push(p.centro-ANCHO_P/2,p.centro+ANCHO_P/2));const u=m[m.length-1],o=w.cosas.filter(c=>c.de>=u).sort((a,b)=>a.de-b.de)[0];if(!ps.length)w.cosas.filter(c=>c.t==='Puerta').forEach(c=>m.push(c.de,c.a));else if(o)m.push(o.de);m.push(L);
   const y=ALTURA*100+14;m.forEach((d,k)=>{h+=`<path d="M${X(d)} ${y-5}v10" stroke="${AZUL}" stroke-width="1.4"/>`;if(!k)return;const a=X(m[k-1]),b=X(d);h+=`<path d="M${a} ${y}H${b}" stroke="${AZUL}"/>`+txt((a+b)/2,y+14,cm(d-m[k-1]),`font-weight="700" fill="${AZUL}"`)});

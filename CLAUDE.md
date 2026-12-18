@@ -8,7 +8,7 @@ Diseño de los paneles acústicos para el techo y las paredes de un estudio-ofic
   - P1 a P3, techo: diseño elegido por el usuario, a 24 cm de las paredes. Contornos en `TECHO`.
   - P4 a P6, pared de 3.44, y P7 a P9, pared de 3.36: verticales e iguales, en `MUROS`. El usuario no quiere panel en la pared del escritorio.
 - Las páginas anteriores (`paneles_techo.html`, `techo_3_paneles.html` y `paneles_pared.html`) están en el historial de git, en el commit `0573d76`.
-- `renders/`: imágenes 3D del cuarto con los 9 paneles en tela negra (color provisional). Si cambian las medidas, correr `node renders/geometria.cjs` (crea `geo.json` a partir de la página) y luego `renders/render.py` con Blender 4.5; el uso está al inicio del archivo. Blender no está instalado en el equipo: se usó la versión portátil.
+- `renders/`: cuatro imágenes 3D del cuarto (`escritorio`, `fondo`, `guitarra`, `techo`) y lo necesario para rehacerlas. Ver "Cómo rehacer los renders".
 - `guia.jpeg`: cómo planea amoblar el cuarto, mirando hacia el escritorio (pared de 2.11 m).
 - `medidas_estudio.jpeg`: medidas de la sala. Está vista desde abajo, mirando al techo (el mástil de la guitarra apunta hacia él), igual que `propuesta1.jpeg`.
 - `propuesta1.jpeg`: idea inicial de distribución. Está girada 180° respecto a la anterior; la página usa esta orientación.
@@ -18,16 +18,35 @@ Diseño de los paneles acústicos para el techo y las paredes de un estudio-ofic
 - Rollos de lana de vidrio de 10 × 0.60 m y 5 cm de grosor. Cada panel lleva siempre doble plancha (10 cm); no ofrecer la opción de una sola.
 - Hay 2 rollos comprados y se pueden comprar más.
 - Los marcos son de tablas de 19 × 90 × 3200 mm (1.9 cm de grosor) y van por fuera de la lana. P1 y P2 llevan además un travesaño cada uno, por detrás. Para los 9 paneles hacen falta 5 rollos y 17 tablas.
-- El techo es plano, sin lámparas ni vigas. Los paneles del techo van colgados a 10 cm, no pegados.
+- El techo es de concreto, plano, sin lámparas ni vigas. Los paneles del techo van colgados a 10 cm, no pegados.
 - Prioridad: pocos cortes, porque la lana suelta fibras irritantes. Después, cubrir casi todo el techo.
 - Uso del estudio: mezclar, grabar, tocar guitarra y llamadas.
 - Precios: S/ 40 por rollo y S/ 22 por tabla.
 - Usa parlantes para mezclar y producir, y audífonos para grabar.
-- El cuarto mide 2.40 m de altura. La pared de 1.48 m es una ventana de vidrio. En el tramo libre de la pared de 3.12 m, junto a la puerta, está el interruptor de la luz: ahí no va ningún panel.
+- El cuarto mide 2.40 m de altura. La pared de 1.48 m tiene muro de concreto hasta 104 cm del piso y encima una ventana de vidrio. En el tramo libre de la pared de 3.12 m, junto a la puerta, está el interruptor de la luz: ahí no va ningún panel.
 - La puerta de la pared de 3.44 m mide 76 cm en total; se supone pegada a la esquina con la de 3.12 m.
 - La pared de 3.12 m tiene dos puertas. Desde la esquina con la de 3.44 m: 9 cm, puerta de 75 (entre los listones), 44 cm, puerta de 87 y 97 cm hasta la ventana.
-- Estimado de las imágenes, sin confirmar: alto de las puertas, interruptor, guitarra y muebles.
+- Estimado de las imágenes, sin confirmar: borde de arriba y ancho de la ventana, alto de las puertas, interruptor, guitarra y muebles.
 - Acabado: marco de madera a la vista y tela negra, engrapada por dentro del marco. En el techo va lana / tela / lana / tela, para que cada tela cargue una plancha. El usuario prefirió esto a una cuerda o una malla, para no complicar el armado.
+
+## Decisiones y lo aprendido
+
+- El usuario prefiere el armado simple: descartó la cuerda con armellas y la malla por ser mucho trabajo. Si la tela baja más de 1 o 2 cm en la prueba con P1, el arreglo es una o dos cuerdas.
+- Para explicar el armado funcionan mejor los dibujos sencillos, con el panel cortado de costado y un paso por dibujo, que el texto.
+- El panel se arma boca abajo y se cuelga tal cual: no se voltea.
+- La lana sobresale 1 cm por detrás del marco. No hay que apretarla, porque empuja la tela y hace panza.
+- Colgado del techo: 4 puntos por panel, con tacos metálicos de expansión para concreto y cadena o cable de acero. Peso estimado por panel: 10 a 17 kg, sin confirmar.
+- El borde de abajo de los paneles del techo queda a 2.21 m del piso.
+- Pendiente de definir: la iluminación, porque los paneles cubren el 70 % del techo. Tampoco están en el presupuesto la tela, las grapas, el barniz, las fijaciones ni la cortina.
+
+## Cómo rehacer los renders
+
+1. `node renders/geometria.cjs` saca las medidas de la página y crea `renders/geo.json`.
+2. `blender -b --factory-startup -P renders/render.py -- renders/geo.json CARPETA escritorio,fondo,guitarra,techo 1920 110`. Con `forrado` al final, la tela cubre el marco.
+
+- Blender no está instalado: se usó la versión portátil 4.5 LTS de download.blender.org, en una carpeta temporal.
+- Usa la GPU del equipo (GTX 1050 Ti, con OptiX). Cada imagen de 1920 tarda unos 2 minutos; para probar, usar 720 de ancho y 16 muestras.
+- Los muebles, los colores y la luz son aproximados y están en `render.py`; no salen de la página.
 
 ## Cómo está hecha la página
 
